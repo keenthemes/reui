@@ -68,7 +68,7 @@ interface SlimManifestEntry {
 // Server-only Node modules. Resolved lazily so the file can still be
 // imported (statically analyzed) by client builds — the actual require()
 // only runs when we're in the server runtime. Using `createRequire` here
-// instead of `eval('require(...)')` is friendlier to CSP and bundler
+// instead of an eval-based require is friendlier to CSP and bundler
 // security scanners (no `unsafe-eval`).
 const pathNode: typeof import("node:path") | null = (() => {
   if (typeof window !== "undefined") return null
