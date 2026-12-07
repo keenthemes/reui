@@ -1,7 +1,6 @@
 {
   "name": "reui",
   "displayName": "ReUI",
-  "version": "1.0.0",
   "description": "The ReUI Agent Skill teaches your coding agent how to use the ReUI registry well - it pairs with the MCP server so your agent builds with ReUI instead of guessing.",
   "author": {
     "name": "Keenthemes",
