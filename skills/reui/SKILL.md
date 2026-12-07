@@ -6,7 +6,7 @@ metadata:
   user-invocable: "false"
 ---
 
-> **ReUI skill version `68f0e6fa91`.** If the ReUI MCP's `get_agent_skill` reports a newer `version`, re-run the ReUI installer in the mode it was installed with to update this skill: `get_agent_skill` -> `install.recommended` from the project root, with `REUI_GLOBAL=1` before `node` when this file is `~/.claude/skills/reui/SKILL.md` or `~/.agents/skills/reui/SKILL.md` (a global install). Cloud/tools-only agents have no local file and always read the latest - they can ignore this.
+> **ReUI skill version `68f0e6fa91`.** If the ReUI MCP's `get_agent_skill` reports a newer `version`, tell the user an update is available and show them the command to run: `get_agent_skill` -> `install.recommended`, from the project root, in the mode it was installed with (`REUI_GLOBAL=1` before `node` when this file is `~/.claude/skills/reui/SKILL.md` or `~/.agents/skills/reui/SKILL.md`, a global install). Do not run the installer yourself unless the user asks you to. Cloud/tools-only agents have no local file and always read the latest - they can ignore this.
 
 # ReUI
 
