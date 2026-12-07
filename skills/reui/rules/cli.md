@@ -36,7 +36,7 @@ The shadcn CLI expands `${REUI_LICENSE_KEY}` from `.env.local` inside `component
 - OpenCode (`opencode.json`): `"Authorization": "Bearer {env:REUI_LICENSE_KEY}"`
 - Codex (`~/.codex/config.toml`): `bearer_token_env_var = "REUI_LICENSE_KEY"` - Codex reads the variable itself, so there is no header to write
 
-Only a client with no interpolation at all needs the raw `reui_pat_...` token, and then only in a file that is never committed. Copying the `components.json` form into a client that does not expand it is the common failure: the literal `${REUI_LICENSE_KEY}` placeholder is sent to the server as the credential and every call comes back 401.
+A client with no interpolation at all cannot read the key from the environment. Do not write the raw `reui_pat_...` token into its config yourself: use the client's "Sign in with ReUI" (OAuth) prompt instead, or tell the user to paste the token themselves into a file that is never committed. Copying the `components.json` form into a client that does not expand it is the common failure: the literal `${REUI_LICENSE_KEY}` placeholder is sent to the server as the credential and every call comes back 401.
 
 The MCP `get_project_context` tool returns the right config. Full guide: https://reui.io/docs/registry?ref=skill
 
