@@ -1,0 +1,15 @@
+{
+  "name": "reui",
+  "description": "MCP Server gives your agent real ReUI to install; Agent Skills teach it to build with it",
+  "owner": {
+    "name": "Keenthemes",
+    "url": "https://reui.io"
+  },
+  "plugins": [
+    {
+      "name": "reui",
+      "source": "./skills/reui",
+      "description": "The ReUI Agent Skill teaches your coding agent how to use the ReUI registry well - it pairs with the MCP server so your agent builds with ReUI instead of guessing."
+    }
+  ]
+}

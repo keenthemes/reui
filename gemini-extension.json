@@ -1,0 +1,10 @@
+{
+  "name": "reui",
+  "version": "1.0.0",
+  "description": "The ReUI Agent Skill teaches your coding agent how to use the ReUI registry well - it pairs with the MCP server so your agent builds with ReUI instead of guessing.",
+  "mcpServers": {
+    "reui": {
+      "httpUrl": "https://mcp.reui.io"
+    }
+  }
+}
