@@ -1,0 +1,26 @@
+{
+  "name": "reui",
+  "displayName": "ReUI",
+  "description": "The ReUI Agent Skill teaches your coding agent how to use the ReUI registry well - it pairs with the MCP server so your agent builds with ReUI instead of guessing.",
+  "author": {
+    "name": "Keenthemes",
+    "url": "https://reui.io"
+  },
+  "homepage": "https://reui.io/docs/agent-skills",
+  "repository": "https://github.com/keenthemes/reui",
+  "license": "MIT",
+  "keywords": [
+    "reui",
+    "shadcn",
+    "tailwind",
+    "react",
+    "mcp",
+    "skills"
+  ],
+  "mcpServers": {
+    "reui": {
+      "type": "http",
+      "url": "https://mcp.reui.io"
+    }
+  }
+}
