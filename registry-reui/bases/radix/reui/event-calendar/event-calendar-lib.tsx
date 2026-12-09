@@ -57,6 +57,28 @@ function snapMinutes(minutes: number, snap: number): number {
   return Math.round(minutes / snap) * snap
 }
 
+/**
+ * Slot range for a click or drag-create: both ends floor to the snap step so
+ * the range always contains the pressed point, and it covers the slot under
+ * the pointer.
+ */
+function createSlotRange(
+  anchorMin: number,
+  pointerMin: number,
+  snap: number,
+  boundsStartMin: number,
+  boundsEndMin: number
+): { startMin: number; endMin: number } {
+  const anchorSlot = Math.floor(anchorMin / snap) * snap
+  const pointerSlot = Math.floor(pointerMin / snap) * snap
+  const startMin = Math.max(boundsStartMin, Math.min(anchorSlot, pointerSlot))
+  const endMin = Math.min(
+    boundsEndMin,
+    Math.max(anchorSlot, pointerSlot, startMin) + snap
+  )
+  return { startMin, endMin }
+}
+
 interface ViewRangeOptions {
   timeZone: string
   weekStartsOn: WeekStartsOn
@@ -649,6 +671,7 @@ function resolveOffDay(
 
 export {
   buildEventIndex,
+  createSlotRange,
   defaultEventOrder,
   eventsOverlap,
   flattenResources,

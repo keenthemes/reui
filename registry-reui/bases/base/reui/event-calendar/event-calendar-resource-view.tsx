@@ -29,7 +29,6 @@ import {
   getDayTotalMinutes,
   packTimedSegments,
   resolveOffDay,
-  snapMinutes,
   toZoned,
   zonedStartOfDay,
 } from "@/registry-reui/bases/base/reui/event-calendar/event-calendar-lib"
@@ -657,10 +656,9 @@ function EventCalendarResourceColumn({
           return
         const rect = e.currentTarget.getBoundingClientRect()
         const pxPerMinute = rect.height / boundsMinutes
-        const minutes = snapMinutes(
-          boundsStartMin + (e.clientY - rect.top) / pxPerMinute,
-          settings.snapDuration
-        )
+        const rawMin = boundsStartMin + (e.clientY - rect.top) / pxPerMinute
+        const minutes =
+          Math.floor(rawMin / settings.snapDuration) * settings.snapDuration
         const clamped = Math.min(
           Math.max(minutes, boundsStartMin),
           boundsEndMin - settings.slotDuration
