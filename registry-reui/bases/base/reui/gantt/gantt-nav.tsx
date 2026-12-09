@@ -115,6 +115,7 @@ function GanttNavToday({
         data-active={isToday || undefined}
         className={cn(className)}
         onClick={today}
+        nativeButton={!render}
         render={render}
         {...props}
       >
@@ -145,6 +146,7 @@ function GanttNavPrev({
         aria-label={settings.i18n.labels.previous}
         className={cn(className)}
         onClick={prev}
+        nativeButton={!render}
         render={render}
         {...props}
       >
@@ -185,6 +187,7 @@ function GanttNavNext({
         aria-label={settings.i18n.labels.next}
         className={cn(className)}
         onClick={next}
+        nativeButton={!render}
         render={render}
         {...props}
       >
