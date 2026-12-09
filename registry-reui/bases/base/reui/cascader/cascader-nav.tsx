@@ -95,6 +95,11 @@ function CascaderBack({ className, children, ...props }: CascaderBackProps) {
     type: "button" as const,
     "aria-label": labels.back,
     onClick: () => popLevel(),
+    // A pressed button takes focus, and this one unmounts at the root level.
+    // Keeping focus where it is leaves the search field active after the click.
+    onMouseDown: (event: React.MouseEvent<HTMLButtonElement>) => {
+      event.preventDefault()
+    },
     className: cn(
       "text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring/50 flex shrink-0 items-center justify-center rounded-md outline-hidden transition-colors focus-visible:ring-2",
       // A notch under the row height: an affordance, not a second field.
