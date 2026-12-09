@@ -1122,6 +1122,13 @@ function GanttView({
   const clampTree = (width: number) =>
     Math.min(Math.max(width, treeConfig.minWidth), treeConfig.maxWidth)
   const [treeWidth, setTreeWidth] = useState(treeConfig.width)
+  // A new configured width replaces the last dragged width, so the pane
+  // follows the treePanel.width prop after mount.
+  const [appliedConfigWidth, setAppliedConfigWidth] = useState(treeConfig.width)
+  if (appliedConfigWidth !== treeConfig.width) {
+    setAppliedConfigWidth(treeConfig.width)
+    setTreeWidth(treeConfig.width)
+  }
   const configuredTreeWidth = clampTree(treeWidth)
   const columns = viewConfig.columns ?? []
 
