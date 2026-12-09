@@ -22,6 +22,7 @@ import type {
   DataGridTableInstance,
 } from "@/registry-reui/bases/base/reui/data-grid/data-grid"
 import {
+  DataGridTableAddRow,
   DataGridTableBase,
   DataGridTableBody,
   DataGridTableBodyRow,
@@ -548,6 +549,8 @@ function DataGridTableDnd<TData extends object>({
 
           <DataGridTableBody>
             <MemoizedDataGridTableDndBodyRows table={table} />
+            {props.appendRow}
+            <DataGridTableAddRow />
           </DataGridTableBody>
 
           {footerContent && (

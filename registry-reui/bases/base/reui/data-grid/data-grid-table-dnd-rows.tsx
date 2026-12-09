@@ -21,6 +21,7 @@ import type {
   DataGridTableInstance,
 } from "@/registry-reui/bases/base/reui/data-grid/data-grid"
 import {
+  DataGridTableAddRow,
   DataGridTableBase,
   DataGridTableBody,
   DataGridTableBodyRow,
@@ -746,6 +747,8 @@ function DataGridTableDndRows<TData extends object>({
               dropIndicator={dropIndicator}
               sortingStrategy={sortingStrategy}
             />
+            {props.appendRow}
+            <DataGridTableAddRow />
           </DataGridTableBody>
 
           {footerContent && (
