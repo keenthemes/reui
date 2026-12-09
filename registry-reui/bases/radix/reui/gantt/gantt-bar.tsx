@@ -444,10 +444,13 @@ function GanttBar<TData = unknown>({
     </TooltipProvider>
   )
 
+  const barContext = useMemo(
+    () => ({ occurrence, segment, isDragging, isSelected }),
+    [isDragging, isSelected, occurrence, segment]
+  )
+
   return (
-    <GanttBarContext.Provider
-      value={{ occurrence, segment, isDragging, isSelected }}
-    >
+    <GanttBarContext.Provider value={barContext}>
       {menu ? (
         <ContextMenu>
           {barTree}
