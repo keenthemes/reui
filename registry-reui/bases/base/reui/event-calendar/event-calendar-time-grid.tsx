@@ -271,12 +271,11 @@ function EventCalendarTimeGrid({
     "data-slot": "event-calendar-time-grid",
     "data-view": view,
     className: cn(
-      "flex flex-col border-t",
+      "flex flex-col border-t [--ec-hour-height:4rem]",
       contained && "min-h-0 flex-1 overflow-hidden",
       viewConfig.classNames?.timeGrid,
       className
     ),
-    style: { "--ec-hour-height": "4rem" } as CSSProperties,
     children: (
       <>
         {/* Day-header row (sticky below the nav in page scroll mode) */}
