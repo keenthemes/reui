@@ -203,17 +203,19 @@ function expandRecurrence<TData>(
   ctx: { timeZone: string }
 ): EventCalendarOccurrence<TData>[] {
   const allDay = event.allDay ?? false
+  // Half-open intersection, except that a zero-length occurrence starting at
+  // the first visible instant still counts as visible.
+  const intersectsRange = (start: Date, end: Date): boolean =>
+    start < range.end &&
+    (end > range.start ||
+      (end.getTime() === start.getTime() && start >= range.start))
 
   if (!event.recurrence) {
     // The exclusive `end > start` test is right for anything with duration,
     // but it also drops a zero-length milestone pinned to the first visible
     // instant - which reads as an event that randomly disappears until you
     // page one period back. A point occurrence only has to be inside.
-    const isPoint = event.end.getTime() === event.start.getTime()
-    if (
-      event.start < range.end &&
-      (event.end > range.start || (isPoint && event.start >= range.start))
-    ) {
+    if (intersectsRange(event.start, event.end)) {
       return [
         {
           key: `${event.id}::${event.start.toISOString()}`,
@@ -473,8 +475,11 @@ function expandRecurrence<TData>(
     aheadMs > 0 ? Math.max(0, Math.floor(aheadMs / stepMs) - 2) : 0
   // mean-length drift is bounded well under one period - refine forward
   while (
-    periodEdge(startPeriod, "last").getTime() + durationMs <=
-    range.start.getTime()
+    periodEdge(startPeriod, "last").getTime() + durationMs <
+      range.start.getTime() ||
+    (durationMs > 0 &&
+      periodEdge(startPeriod, "last").getTime() + durationMs ===
+        range.start.getTime())
   ) {
     startPeriod++
   }
@@ -509,7 +514,7 @@ function expandRecurrence<TData>(
     const start = new Date(rawStart.getTime())
     if (exTimes.has(start.getTime())) return
     const end = endFor(start)
-    if (start < range.end && end > range.start) {
+    if (intersectsRange(start, end)) {
       occurrences.push({
         key: `${event.id}::${start.toISOString()}`,
         eventId: event.id,
@@ -564,7 +569,7 @@ function expandRecurrence<TData>(
       const start = new Date(rDate.getTime())
       if (seen.has(start.getTime()) || exTimes.has(start.getTime())) continue
       const end = endFor(start)
-      if (start >= range.end || end <= range.start) continue
+      if (!intersectsRange(start, end)) continue
       seen.add(start.getTime())
       occurrences.push({
         key: `${event.id}::${start.toISOString()}`,
