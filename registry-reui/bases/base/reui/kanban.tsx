@@ -7,6 +7,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -94,16 +95,22 @@ const ColumnContext = createContext<{
 })
 
 const ItemContext = createContext<{
+  attributes: DraggableAttributes
   listeners: DraggableSyntheticListeners | undefined
+  registerHandle: () => () => void
   isDragging?: boolean
   disabled?: boolean
 }>({
+  attributes: {} as DraggableAttributes,
   listeners: undefined,
+  registerHandle: () => () => {},
   isDragging: false,
   disabled: false,
 })
 
 const IsOverlayContext = createContext(false)
+
+const noopRegisterHandle = () => () => {}
 
 const animateLayoutChanges: AnimateLayoutChanges = (args) =>
   defaultAnimateLayoutChanges({ ...args, wasDragging: true })
@@ -826,6 +833,15 @@ function KanbanItem({
     animateLayoutChanges,
   })
 
+  // A separate handle takes the dnd-kit attributes so that the focusable
+  // element is the one that carries the keyboard listeners.
+  const [handleCount, setHandleCount] = useState(0)
+  const registerHandle = useCallback(() => {
+    setHandleCount((count) => count + 1)
+    return () => setHandleCount((count) => count - 1)
+  }, [])
+  const hasHandle = handleCount > 0
+
   // Hooks must run unconditionally; the derived value below is used only in the non-overlay branch.
   const { activeId, isColumn } = useContext(KanbanContext)
   const isItemDragging = activeId ? !isColumn(activeId) : false
@@ -850,7 +866,7 @@ function KanbanItem({
         "data-disabled": disabled,
         ref: setNodeRef,
         style,
-        ...attributes,
+        ...(hasHandle ? {} : attributes),
         className: cn(
           isSortableDragging && "opacity-50 z-50",
           disabled && "opacity-50",
@@ -863,8 +879,20 @@ function KanbanItem({
     <ItemContext.Provider
       value={
         isOverlay
-          ? { listeners: undefined, isDragging: true, disabled: false }
-          : { listeners, isDragging: isItemDragging, disabled }
+          ? {
+              attributes: {} as DraggableAttributes,
+              listeners: undefined,
+              registerHandle: noopRegisterHandle,
+              isDragging: true,
+              disabled: false,
+            }
+          : {
+              attributes,
+              listeners,
+              registerHandle,
+              isDragging: isItemDragging,
+              disabled,
+            }
       }
     >
       {useRender({
@@ -886,12 +914,16 @@ function KanbanItemHandle({
   cursor = true,
   ...props
 }: KanbanItemHandleProps) {
-  const { listeners, isDragging, disabled } = useContext(ItemContext)
+  const { attributes, listeners, registerHandle, isDragging, disabled } =
+    useContext(ItemContext)
+
+  useEffect(() => registerHandle(), [registerHandle])
 
   const defaultProps = {
     "data-slot": "kanban-item-handle",
     "data-dragging": isDragging,
     "data-disabled": disabled,
+    ...attributes,
     ...listeners,
     className: cn(
       cursor && (isDragging ? "cursor-grabbing!" : "cursor-grab!"),
