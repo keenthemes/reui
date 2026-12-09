@@ -145,7 +145,7 @@ function DataGridTableDndHeader<TData extends object>({
           <Button
             size="icon-sm"
             variant="ghost"
-            className={`-ms-2 size-6 ${isDragging ? "cursor-grabbing" : "cursor-grab active:cursor-grabbing"}`}
+            className={`-ms-2 size-6 touch-none ${isDragging ? "cursor-grabbing" : "cursor-grab active:cursor-grabbing"}`}
             {...attributes}
             {...listeners}
             aria-label={i18n.labels.dragToReorder}
@@ -411,8 +411,10 @@ function DataGridTableDnd<TData extends object>({
   const [isDraggingColumn, setIsDraggingColumn] = useState(false)
 
   const sensors = useSensors(
-    useSensor(MouseSensor, {}),
-    useSensor(TouchSensor, {}),
+    // A small activation distance keeps a plain click or tap on the grip
+    // from starting a drag.
+    useSensor(MouseSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(TouchSensor, { activationConstraint: { distance: 4 } }),
     // Keyboard reordering moves one sortable position per keypress instead
     // of the sensor's raw 25px default.
     useSensor(DataGridKeyboardSensor, {
