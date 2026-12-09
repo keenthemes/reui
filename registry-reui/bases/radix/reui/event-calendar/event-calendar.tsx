@@ -1023,6 +1023,59 @@ function useEventCalendarView(): {
   }
 }
 
+function isShortcutTypingTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false
+  if (target.isContentEditable) return true
+  const tag = target.tagName
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT"
+}
+
+/**
+ * Switches the view when a configured shortcut key is pressed. With the
+ * "focus-within" scope the key counts only while focus is inside the calendar
+ * or its "+N more" popover; "global" listens on the whole window. Typing
+ * targets and modifier combinations are ignored.
+ */
+function EventCalendarShortcuts() {
+  const instance = useEventCalendar()
+  const viewConfig = useEventCalendarViewConfig()
+  const { enableShortcuts, shortcutsScope } = viewConfig
+
+  useEffect(() => {
+    if (!enableShortcuts) return
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.repeat) return
+      if (event.metaKey || event.ctrlKey || event.altKey) return
+      if (isShortcutTypingTarget(event.target)) return
+      if (event.key.length !== 1) return
+
+      const { views, i18n } = instance.settings
+      const pressed = event.key.toLowerCase()
+      const next = views.find(
+        (view) => i18n.labels.viewShortcuts[view]?.toLowerCase() === pressed
+      )
+      if (!next) return
+
+      if (shortcutsScope === "focus-within") {
+        const target = event.target instanceof Element ? event.target : null
+        const inside =
+          target?.closest('[data-slot="event-calendar-more-popover"]') ||
+          instance.internals.getRootEl()?.contains(target)
+        if (!inside) return
+      }
+
+      event.preventDefault()
+      instance.api.setView(next)
+    }
+
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [instance, enableShortcuts, shortcutsScope])
+
+  return null
+}
+
 /**
  * isToday is a wall-clock read, so no store write ever invalidates it and a
  * calendar left open overnight keeps highlighting yesterday. One timer per
@@ -1870,6 +1923,7 @@ function EventCalendar<TData = unknown>({
           {/* Slottable keeps the announcer sibling legal when asChild slots
               the consumer element (Slot.Root allows one non-Slottable child). */}
           <Slot.Slottable>{children}</Slot.Slottable>
+          <EventCalendarShortcuts />
           <div
             data-slot="event-calendar-announcer"
             aria-live="polite"
