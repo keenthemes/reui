@@ -4,7 +4,9 @@
 "use client"
 
 import {
+  createContext,
   useCallback,
+  useContext,
   useEffect,
   useId,
   useLayoutEffect,
@@ -12,7 +14,9 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type FocusEvent,
   type HTMLAttributes,
+  type KeyboardEvent,
   type Ref,
 } from "react"
 import {
@@ -59,6 +63,11 @@ import {
 } from "@/registry/bases/radix/ui/popover"
 import { ScrollArea } from "@/registry/bases/radix/ui/scroll-area"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
+
+/** Start (ms) of the day whose cell is the grid's single Tab stop. */
+const MonthTabStopContext = createContext<number | null>(null)
+
+const MONTH_CELL_SELECTOR = '[data-slot="event-calendar-month-cell"]'
 
 // Layout-effect on the client (measure before paint, no flash), plain effect on
 // the server (never runs there) to avoid the SSR useLayoutEffect warning.
@@ -155,6 +164,77 @@ function EventCalendarMonthView({
   ])
 
   const headerDays = weeks[0] ?? []
+
+  // Roving tab stop: the last focused cell while it is still shown, otherwise
+  // the anchor day, the first shown day of the anchor's month, or the first cell.
+  const [focusedDayMs, setFocusedDayMs] = useState<number | null>(null)
+  const tabStopMs = useMemo(() => {
+    const dayStarts = weeks
+      .flat()
+      .map((day) => zonedStartOfDay(day, settings.timeZone).getTime())
+    if (focusedDayMs !== null && dayStarts.includes(focusedDayMs)) {
+      return focusedDayMs
+    }
+    const anchorStart = zonedStartOfDay(anchorDate, settings.timeZone).getTime()
+    if (dayStarts.includes(anchorStart)) return anchorStart
+    const anchorMonth = toZoned(anchorDate, settings.timeZone).getMonth()
+    const inMonth = weeks
+      .flat()
+      .find((day) => toZoned(day, settings.timeZone).getMonth() === anchorMonth)
+    return inMonth
+      ? zonedStartOfDay(inMonth, settings.timeZone).getTime()
+      : (dayStarts[0] ?? null)
+  }, [weeks, anchorDate, focusedDayMs, settings.timeZone])
+
+  const handleBodyFocus = useCallback((event: FocusEvent<HTMLDivElement>) => {
+    const target = event.target as HTMLElement
+    if (!target.matches(MONTH_CELL_SELECTOR)) return
+    const dayMs = Number(target.dataset.ecDay)
+    if (Number.isFinite(dayMs)) setFocusedDayMs(dayMs)
+  }, [])
+
+  // Arrow keys, Home and End move focus between day cells (ARIA grid pattern).
+  const columnCount = headerDays.length
+  const handleBodyKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLDivElement>) => {
+      const target = event.target as HTMLElement
+      if (!target.matches(MONTH_CELL_SELECTOR) || columnCount === 0) return
+      const cells = Array.from(
+        event.currentTarget.querySelectorAll<HTMLElement>(MONTH_CELL_SELECTOR)
+      )
+      const index = cells.indexOf(target)
+      if (index < 0) return
+      const rtl = getComputedStyle(event.currentTarget).direction === "rtl"
+      const rowStart = index - (index % columnCount)
+      let next: number
+      switch (event.key) {
+        case "ArrowRight":
+          next = rtl ? index - 1 : index + 1
+          break
+        case "ArrowLeft":
+          next = rtl ? index + 1 : index - 1
+          break
+        case "ArrowDown":
+          next = index + columnCount
+          break
+        case "ArrowUp":
+          next = index - columnCount
+          break
+        case "Home":
+          next = rowStart
+          break
+        case "End":
+          next = rowStart + columnCount - 1
+          break
+        default:
+          return
+      }
+      event.preventDefault()
+      const cell = cells[next]
+      if (cell && getComputedStyle(cell).visibility !== "hidden") cell.focus()
+    },
+    [columnCount]
+  )
   const title = settings.i18n.functions.formatTitle("month", {
     date: toZoned(anchorDate, settings.timeZone),
     activeRange: instance.api.getActiveRange(),
@@ -278,6 +358,8 @@ function EventCalendarMonthView({
         </div>
         <div
           data-slot="event-calendar-month-body"
+          onFocus={handleBodyFocus}
+          onKeyDown={handleBodyKeyDown}
           className={cn(
             "grid",
             contained && "min-h-0 flex-1",
@@ -289,17 +371,19 @@ function EventCalendarMonthView({
               : `repeat(${weeks.length}, minmax(var(--ec-month-row-min-h, 8rem), auto))`,
           }}
         >
-          {weeks.map((week, rowIndex) => (
-            <EventCalendarMonthWeek
-              key={rowIndex}
-              week={week}
-              gridTemplateColumns={gridTemplateColumns}
-              showWeekNumber={effective.weekNumbers}
-              cap={resolvedCap}
-              autoFit={autoFit}
-              contentRef={rowIndex === 0 ? contentProbeRef : undefined}
-            />
-          ))}
+          <MonthTabStopContext.Provider value={tabStopMs}>
+            {weeks.map((week, rowIndex) => (
+              <EventCalendarMonthWeek
+                key={rowIndex}
+                week={week}
+                gridTemplateColumns={gridTemplateColumns}
+                showWeekNumber={effective.weekNumbers}
+                cap={resolvedCap}
+                autoFit={autoFit}
+                contentRef={rowIndex === 0 ? contentProbeRef : undefined}
+              />
+            ))}
+          </MonthTabStopContext.Provider>
         </div>
         {autoFit && (
           <div
@@ -659,6 +743,7 @@ function EventCalendarMonthCell({
   const viewConfig = useEventCalendarViewConfig()
   const gestures = useEventCalendarGestures()
   const { segments, isToday, isOutside } = useEventCalendarDay(day)
+  const tabStopMs = useContext(MonthTabStopContext)
 
   const dayStart = zonedStartOfDay(day, settings.timeZone)
   const dayEnd = addDays(toZoned(dayStart, settings.timeZone), 1)
@@ -1018,6 +1103,7 @@ function EventCalendarMonthCell({
       ref={rootRef}
       role="gridcell"
       data-slot="event-calendar-month-cell"
+      tabIndex={dayStart.getTime() === tabStopMs ? 0 : -1}
       data-today={isToday || undefined}
       data-outside={isOutside || undefined}
       data-weekend={
@@ -1035,7 +1121,7 @@ function EventCalendarMonthCell({
         { locale: settings.locale }
       )}
       className={cn(
-        "group/ec-cell relative flex min-h-0 min-w-0 flex-col overflow-hidden",
+        "group/ec-cell focus-visible:ring-ring/50 relative flex min-h-0 min-w-0 flex-col overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset",
         !isLast && "border-e",
         isOutside && !settings.showOutsideDays && "invisible",
         isOff && offClassName,
