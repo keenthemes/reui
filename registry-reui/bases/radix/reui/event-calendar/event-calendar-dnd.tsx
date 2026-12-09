@@ -10,6 +10,7 @@ import {
   type EventCalendarInstance,
 } from "@/registry-reui/bases/radix/reui/event-calendar/event-calendar"
 import {
+  createSlotRange,
   snapMinutes,
   toZoned,
   zonedStartOfDay,
@@ -495,17 +496,14 @@ function beginGesture<TData>(config: BeginGestureConfig<TData>) {
       const col = findColumn(surface, startX)
       if (!col) return null
       if (createAnchorMin === null) {
-        createAnchorMin = snapMinutes(
-          pointerMinutes(surface, col, startY),
-          snap
-        )
+        createAnchorMin = pointerMinutes(surface, col, startY)
       }
-      const anchorMin = createAnchorMin
-      const curMin = snapMinutes(pointerMinutes(surface, col, e.clientY), snap)
-      const lo = Math.max(col.boundsStartMin, Math.min(anchorMin, curMin))
-      const hi = Math.min(
-        col.boundsEndMin,
-        Math.max(anchorMin, curMin, lo + snap)
+      const { startMin: lo, endMin: hi } = createSlotRange(
+        createAnchorMin,
+        pointerMinutes(surface, col, e.clientY),
+        snap,
+        col.boundsStartMin,
+        col.boundsEndMin
       )
       const dayStart = zonedStartOfDay(col.day, timeZone)
       return {
