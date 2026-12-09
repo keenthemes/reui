@@ -187,7 +187,9 @@ function CascaderBreadcrumb({
     ),
     children: segments.map((segment, i) => (
       <React.Fragment
-        key={segment.type === "node" ? segment.node.value : `gap-${i}`}
+        key={
+          segment.type === "node" ? `node:${segment.node.value}` : "ellipsis"
+        }
       >
         {i > 0 ? <PathChevron /> : null}
         {segment.type === "ellipsis" ? (
@@ -614,7 +616,11 @@ function CascaderValue({
         ) : null}
         {segments.map((segment, i) => (
           <React.Fragment
-            key={segment.type === "node" ? segment.node.value : `gap-${i}`}
+            key={
+              segment.type === "node"
+                ? `node:${segment.node.value}`
+                : "ellipsis"
+            }
           >
             {i > 0 ? (separator ?? <PathChevron />) : null}
             {segment.type === "ellipsis" ? (
