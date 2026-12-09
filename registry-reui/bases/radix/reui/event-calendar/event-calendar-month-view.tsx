@@ -36,7 +36,6 @@ import {
   EventCalendarEvent,
 } from "@/registry-reui/bases/radix/reui/event-calendar/event-calendar-event"
 import {
-  getDayKey,
   getRangeKey,
   resolveOffDay,
   toZoned,
@@ -101,6 +100,46 @@ function restoreChipFocus(
   // cleared first: focus() re-records through the new chip's own onFocus
   focusedChip = null
   chip.focus()
+}
+
+/* A weekday column head. isToday comes from the shared day hook, which reads
+   the clock in a store snapshot instead of render and wakes at midnight. */
+function EventCalendarMonthDayHeader({ day }: { day: Date }) {
+  const settings = useEventCalendarSettings()
+  const viewConfig = useEventCalendarViewConfig()
+  const { isToday } = useEventCalendarDay(day)
+  return (
+    <div
+      role="columnheader"
+      className={cn(
+        "text-muted-foreground truncate px-2 py-1.5 font-medium",
+        viewConfig.classNames?.monthDayHeader
+      )}
+    >
+      {viewConfig.renderDayHeader?.({
+        day,
+        view: "month",
+        isToday,
+      }) ?? (
+        <>
+          <span className="@max-[36rem]:hidden">
+            {format(
+              toZoned(day, settings.timeZone),
+              settings.i18n.formats.monthDayHeader,
+              { locale: settings.locale }
+            )}
+          </span>
+          <span className="hidden @max-[36rem]:inline">
+            {format(
+              toZoned(day, settings.timeZone),
+              settings.i18n.formats.monthDayHeaderNarrow,
+              { locale: settings.locale }
+            )}
+          </span>
+        </>
+      )}
+    </div>
+  )
 }
 
 interface EventCalendarMonthViewProps extends HTMLAttributes<HTMLDivElement> {
@@ -241,39 +280,7 @@ function EventCalendarMonthView({
             />
           )}
           {headerDays.map((day) => (
-            <div
-              key={day.getTime()}
-              role="columnheader"
-              className={cn(
-                "text-muted-foreground truncate px-2 py-1.5 font-medium",
-                viewConfig.classNames?.monthDayHeader
-              )}
-            >
-              {viewConfig.renderDayHeader?.({
-                day,
-                view: "month",
-                isToday:
-                  getDayKey(day, settings.timeZone) ===
-                  getDayKey(new Date(), settings.timeZone),
-              }) ?? (
-                <>
-                  <span className="@max-[36rem]:hidden">
-                    {format(
-                      toZoned(day, settings.timeZone),
-                      settings.i18n.formats.monthDayHeader,
-                      { locale: settings.locale }
-                    )}
-                  </span>
-                  <span className="hidden @max-[36rem]:inline">
-                    {format(
-                      toZoned(day, settings.timeZone),
-                      settings.i18n.formats.monthDayHeaderNarrow,
-                      { locale: settings.locale }
-                    )}
-                  </span>
-                </>
-              )}
-            </div>
+            <EventCalendarMonthDayHeader key={day.getTime()} day={day} />
           ))}
         </div>
         <div
