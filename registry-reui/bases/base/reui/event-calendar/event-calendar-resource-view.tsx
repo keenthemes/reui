@@ -226,12 +226,11 @@ function EventCalendarResourceView({
     "data-slot": "event-calendar-resource-view",
     "data-view": "resource",
     className: cn(
-      "flex flex-col border-t",
+      "flex flex-col border-t [--ec-hour-height:4rem]",
       contained && "min-h-0 flex-1 overflow-hidden",
       viewConfig.classNames?.timeGrid,
       className
     ),
-    style: { "--ec-hour-height": "4rem" } as CSSProperties,
     children: (
       <>
         {/* Resource header row */}

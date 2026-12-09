@@ -238,15 +238,12 @@ function EventCalendarResourceView({
         data-slot="event-calendar-resource-view"
         data-view="resource"
         className={cn(
-          "flex flex-col border-t",
+          "flex flex-col border-t [--ec-hour-height:4rem]",
           contained && "min-h-0 flex-1 overflow-hidden",
           viewConfig.classNames?.timeGrid,
           className
         )}
-        // merged, not spread: every measurement in the timed track is a
-        // calc() on --ec-hour-height, so a consumer style prop must not
-        // replace it (base gets this for free through mergeProps)
-        style={{ "--ec-hour-height": "4rem", ...style } as CSSProperties}
+        style={style}
         {...props}
       >
         {/* Resource header row */}
