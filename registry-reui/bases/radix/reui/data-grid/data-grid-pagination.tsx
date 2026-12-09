@@ -146,7 +146,26 @@ function DataGridPagination(props: DataGridPaginationProps): JSX.Element {
     ellipsisText: i18n.labels.paginationEllipsis,
   }
 
-  const mergedProps: DataGridPaginationProps = { ...defaultProps, ...props }
+  // Applied per key, so a prop passed as `undefined` keeps its default instead
+  // of overwriting it. A `null` skeleton still renders nothing.
+  const mergedProps: DataGridPaginationProps = {
+    ...props,
+    sizes: props.sizes ?? defaultProps.sizes,
+    sizesSkeleton:
+      props.sizesSkeleton === undefined
+        ? defaultProps.sizesSkeleton
+        : props.sizesSkeleton,
+    moreLimit: props.moreLimit ?? defaultProps.moreLimit,
+    infoSkeleton:
+      props.infoSkeleton === undefined
+        ? defaultProps.infoSkeleton
+        : props.infoSkeleton,
+    rowsPerPageLabel: props.rowsPerPageLabel ?? defaultProps.rowsPerPageLabel,
+    previousPageLabel:
+      props.previousPageLabel ?? defaultProps.previousPageLabel,
+    nextPageLabel: props.nextPageLabel ?? defaultProps.nextPageLabel,
+    ellipsisText: props.ellipsisText ?? defaultProps.ellipsisText,
+  }
 
   const btnBaseClasses = "p-0 text-sm"
   const btnArrowClasses = btnBaseClasses + " rtl:transform rtl:rotate-180"
