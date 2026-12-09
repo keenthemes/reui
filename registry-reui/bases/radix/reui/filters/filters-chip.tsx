@@ -132,7 +132,7 @@ function valueWithIcon<V>(
   const icon = single ? resolveOption(single)?.icon : null
   if (!icon) return text
   return (
-    <span className="flex items-center gap-1.5">
+    <span className="flex min-w-0 items-center gap-1.5">
       {icon}
       {text}
     </span>
