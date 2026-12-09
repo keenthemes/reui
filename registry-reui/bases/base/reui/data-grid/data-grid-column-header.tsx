@@ -7,6 +7,7 @@ import { memo, useLayoutEffect, useMemo, useRef } from "react"
 import type { HTMLAttributes, ReactNode } from "react"
 import {
   getColumnHeaderLabel,
+  getDataGridColumnCanResize,
   getDataGridHeaderSpans,
   useDataGrid,
 } from "@/registry-reui/bases/base/reui/data-grid/data-grid"
@@ -86,7 +87,7 @@ function DataGridColumnHeaderInner<TData extends object, TValue>({
   })
   const canSort = column.getCanSort()
   const canPin = column.getCanPin()
-  const canResize = column.getCanResize()
+  const canResize = getDataGridColumnCanResize(column)
 
   // Move neighbours come from what is RENDERED: the column's own pin bucket,
   // visible columns only. Stepping through the raw columnOrder would trade

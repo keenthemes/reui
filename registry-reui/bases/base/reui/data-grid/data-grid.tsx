@@ -231,6 +231,17 @@ export function getColumnHeaderLabel<TData extends RowData, TValue>(
 }
 
 /**
+ * `column.getCanResize()` for a feature bundle that may leave out
+ * `columnResizingFeature`: without it the method does not exist, and the grid
+ * must still render, so a missing method means "not resizable".
+ */
+export function getDataGridColumnCanResize<TData extends RowData, TValue>(
+  column: Column<DataGridFeatures, TData, TValue>
+): boolean {
+  return typeof column.getCanResize === "function" && column.getCanResize()
+}
+
+/**
  * meta.headerColSpan: the sibling leaves each owning leaf's header covers,
  * by owner id. Each must render right after the last in its pin family, or
  * the span ends there; the header rows, the resize indicator and the move
@@ -558,7 +569,8 @@ function createDataGridAutoSizeController<TData extends object>(
     const autoSizeColumn = table
       .getVisibleLeafColumns()
       .find(
-        (column) => column.columnDef.meta?.autoSize && column.getCanResize()
+        (column) =>
+          column.columnDef.meta?.autoSize && getDataGridColumnCanResize(column)
       )
     if (!autoSizeColumn || autoSizeColumn.id !== state.applied.columnId)
       return null
@@ -645,7 +657,9 @@ function createDataGridAutoSizeController<TData extends object>(
       const autoSizeColumn = table
         .getVisibleLeafColumns()
         .find(
-          (column) => column.columnDef.meta?.autoSize && column.getCanResize()
+          (column) =>
+            column.columnDef.meta?.autoSize &&
+            getDataGridColumnCanResize(column)
         )
 
       if (autoSizeColumn && state.applied?.columnId === autoSizeColumn.id) {

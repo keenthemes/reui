@@ -23,6 +23,7 @@ import type {
 import {
   dataGridCellSelectionCellClasses,
   getDataGridCellSelectionCellAttrs,
+  getDataGridColumnCanResize,
   getDataGridHeaderSpans,
   toDataGridDomId,
   useDataGrid,
@@ -1383,7 +1384,7 @@ function DataGridTableHeadRowCell<TData extends object>({
   // A group with no resize handle of its own continues the line its edge
   // leaf draws through the group row.
   const groupLineEdge =
-    isGroup && !column.getCanResize()
+    isGroup && !getDataGridColumnCanResize(column)
       ? getDataGridHeaderLineEdge(table, props.tableLayout, lastLeaf) === "end"
         ? "end"
         : getDataGridHeaderLineEdge(table, props.tableLayout, firstLeaf) ===
