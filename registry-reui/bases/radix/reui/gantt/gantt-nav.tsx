@@ -28,8 +28,9 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
-  DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/registry/bases/radix/ui/dropdown-menu"
 import {
@@ -334,15 +335,23 @@ function GanttScaleSwitcher({
           <DropdownMenuLabel className="text-muted-foreground font-normal">
             {labels.selectView}
           </DropdownMenuLabel>
-          {scales.map((value) => (
-            <DropdownMenuItem
-              key={value}
-              data-active={scale === value || undefined}
-              onClick={() => selectScale(value)}
-            >
-              {labels.scales[value]}
-            </DropdownMenuItem>
-          ))}
+          <DropdownMenuRadioGroup
+            value={scale}
+            onValueChange={(next: string) => {
+              const picked = scales.find((value) => value === next)
+              if (picked) selectScale(picked)
+            }}
+          >
+            {scales.map((value) => (
+              <DropdownMenuRadioItem
+                key={value}
+                value={value}
+                data-active={scale === value || undefined}
+              >
+                {labels.scales[value]}
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
