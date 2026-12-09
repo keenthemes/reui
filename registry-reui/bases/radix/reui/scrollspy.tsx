@@ -188,8 +188,10 @@ export function Scrollspy({
     }
 
     const currentAnchors = anchorElementsRef.current
-    currentAnchors?.forEach((item) => {
-      item.addEventListener("click", scrollTo(item as HTMLElement))
+    const anchorClickHandlers = currentAnchors?.map((item) => {
+      const handler = scrollTo(item as HTMLElement)
+      item.addEventListener("click", handler)
+      return handler
     })
 
     const onScroll = (event: Event) => {
@@ -219,8 +221,9 @@ export function Scrollspy({
 
     return () => {
       window.removeEventListener("scroll", onScroll, true)
-      currentAnchors?.forEach((item) => {
-        item.removeEventListener("click", scrollTo(item as HTMLElement))
+      currentAnchors?.forEach((item, index) => {
+        const handler = anchorClickHandlers?.[index]
+        if (handler) item.removeEventListener("click", handler)
       })
       clearTimeout(initialTimeout)
     }
