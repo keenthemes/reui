@@ -88,11 +88,16 @@ import {
 } from "@/registry/bases/radix/ui/tooltip"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
-/** Current time, refreshed on an interval and on tab focus. */
-function useNow(intervalMs = 30_000): Date {
-  const [now, setNow] = useState(() => new Date())
+/**
+ * Current time, refreshed on an interval and on tab focus. It is null until
+ * the first effect runs, so the server render and the first client render
+ * agree and the now indicator cannot cause a hydration mismatch.
+ */
+function useNow(intervalMs = 30_000): Date | null {
+  const [now, setNow] = useState<Date | null>(null)
   useEffect(() => {
     const tick = () => setNow(new Date())
+    tick()
     const id = setInterval(tick, intervalMs)
     document.addEventListener("visibilitychange", tick)
     window.addEventListener("focus", tick)
@@ -2870,6 +2875,7 @@ function GanttNowLine({
   rangeEndMs: number
 }) {
   const now = useNow()
+  if (!now) return null
   const ms = now.getTime()
   if (ms < rangeStartMs || ms >= rangeEndMs) return null
   const fraction = (ms - rangeStartMs) / (rangeEndMs - rangeStartMs)
@@ -2896,6 +2902,7 @@ function GanttNowDot({
   rangeEndMs: number
 }) {
   const now = useNow()
+  if (!now) return null
   const ms = now.getTime()
   if (ms < rangeStartMs || ms >= rangeEndMs) return null
   const fraction = (ms - rangeStartMs) / (rangeEndMs - rangeStartMs)
