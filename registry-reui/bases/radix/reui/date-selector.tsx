@@ -248,6 +248,17 @@ interface UseDateSelectorOptions {
   periodTypes?: DateSelectorPeriodType[]
 }
 
+const CLEARED_SELECTION: Partial<DateSelectorValue> = {
+  startDate: undefined,
+  endDate: undefined,
+  year: undefined,
+  month: undefined,
+  quarter: undefined,
+  halfYear: undefined,
+  rangeStart: undefined,
+  rangeEnd: undefined,
+}
+
 // The clock has no event to subscribe to, but a store snapshot is still read
 // on every render. Compiled, a render-body clock read is cached at mount.
 const subscribeToClock = () => () => {}
@@ -364,7 +375,20 @@ export function useDateSelector({
     ]
   )
 
-  const clearSelection = useCallback(() => {
+  // Reports a change made by the user. It runs from the handlers below rather
+  // than from an effect, so mounting and adopting a controlled `value` do not
+  // call `onChange`.
+  const emitChange = useCallback(
+    (patch: Partial<DateSelectorValue>) => {
+      if (!onChange) return
+      const keys = Object.keys(patch) as (keyof DateSelectorValue)[]
+      if (keys.every((key) => Object.is(patch[key], currentValue[key]))) return
+      onChange({ ...currentValue, ...patch })
+    },
+    [onChange, currentValue]
+  )
+
+  const resetSelection = useCallback(() => {
     setSelectedDate(undefined)
     setSelectedEndDate(undefined)
     setSelectedYear(undefined)
@@ -375,30 +399,60 @@ export function useDateSelector({
     setRangeEnd(undefined)
   }, [])
 
+  const clearSelection = useCallback(() => {
+    resetSelection()
+    emitChange(CLEARED_SELECTION)
+  }, [resetSelection, emitChange])
+
+  const updateSelectedDate = useCallback(
+    (date: Date | undefined) => {
+      setSelectedDate(date)
+      emitChange({ startDate: date })
+    },
+    [emitChange]
+  )
+
+  const updateSelectedEndDate = useCallback(
+    (date: Date | undefined) => {
+      setSelectedEndDate(date)
+      emitChange({ endDate: date })
+    },
+    [emitChange]
+  )
+
   const handleDayClick = useCallback(
     (day: Date) => {
       if (filterType === "between" && allowRange) {
         if (!selectedDate || (selectedDate && selectedEndDate)) {
           setSelectedDate(day)
           setSelectedEndDate(undefined)
+          emitChange({ startDate: day, endDate: undefined })
         } else {
           if (isBefore(day, selectedDate)) {
             setSelectedEndDate(selectedDate)
             setSelectedDate(day)
+            emitChange({ startDate: day, endDate: selectedDate })
           } else {
             setSelectedEndDate(day)
+            emitChange({ endDate: day })
           }
         }
       } else {
         setSelectedDate(day)
         setSelectedEndDate(undefined)
+        emitChange({ startDate: day, endDate: undefined })
       }
     },
-    [filterType, allowRange, selectedDate, selectedEndDate]
+    [filterType, allowRange, selectedDate, selectedEndDate, emitChange]
   )
 
   const handlePeriodSelect = useCallback(
     (year: number, value: number) => {
+      const periodPatch: Partial<DateSelectorValue> = {}
+      if (periodType === "month") periodPatch.month = value
+      if (periodType === "quarter") periodPatch.quarter = value
+      if (periodType === "half-year") periodPatch.halfYear = value
+
       if (filterType === "between" && allowRange) {
         if (!rangeStart || (rangeStart && rangeEnd)) {
           setRangeStart({ year, value })
@@ -407,14 +461,22 @@ export function useDateSelector({
           if (periodType === "month") setSelectedMonth(value)
           if (periodType === "quarter") setSelectedQuarter(value)
           if (periodType === "half-year") setSelectedHalfYear(value)
+          emitChange({
+            ...periodPatch,
+            rangeStart: { year, value },
+            rangeEnd: undefined,
+            year,
+          })
         } else {
           const startKey = rangeStart.year * 100 + rangeStart.value
           const endKey = year * 100 + value
           if (endKey < startKey) {
             setRangeEnd(rangeStart)
             setRangeStart({ year, value })
+            emitChange({ rangeStart: { year, value }, rangeEnd: rangeStart })
           } else {
             setRangeEnd({ year, value })
+            emitChange({ rangeEnd: { year, value } })
           }
         }
       } else {
@@ -424,9 +486,15 @@ export function useDateSelector({
         if (periodType === "half-year") setSelectedHalfYear(value)
         setRangeStart(undefined)
         setRangeEnd(undefined)
+        emitChange({
+          ...periodPatch,
+          year,
+          rangeStart: undefined,
+          rangeEnd: undefined,
+        })
       }
     },
-    [filterType, allowRange, rangeStart, rangeEnd, periodType]
+    [filterType, allowRange, rangeStart, rangeEnd, periodType, emitChange]
   )
 
   const handleYearSelect = useCallback(
@@ -436,29 +504,38 @@ export function useDateSelector({
           setRangeStart({ year, value: 0 })
           setRangeEnd(undefined)
           setSelectedYear(year)
+          emitChange({
+            rangeStart: { year, value: 0 },
+            rangeEnd: undefined,
+            year,
+          })
         } else {
           if (year < rangeStart.year) {
             setRangeEnd(rangeStart)
             setRangeStart({ year, value: 0 })
+            emitChange({ rangeStart: { year, value: 0 }, rangeEnd: rangeStart })
           } else {
             setRangeEnd({ year, value: 0 })
+            emitChange({ rangeEnd: { year, value: 0 } })
           }
         }
       } else {
         setSelectedYear(year)
         setRangeStart(undefined)
         setRangeEnd(undefined)
+        emitChange({ year, rangeStart: undefined, rangeEnd: undefined })
       }
     },
-    [filterType, allowRange, rangeStart, rangeEnd]
+    [filterType, allowRange, rangeStart, rangeEnd, emitChange]
   )
 
   const handlePeriodTypeChange = useCallback(
     (type: DateSelectorPeriodType) => {
       setPeriodType(type)
-      clearSelection()
+      resetSelection()
+      emitChange({ ...CLEARED_SELECTION, period: type })
     },
-    [clearSelection]
+    [resetSelection, emitChange]
   )
 
   const handleFilterTypeChange = useCallback(
@@ -466,9 +543,10 @@ export function useDateSelector({
       // Don't allow changes if presetMode is set
       if (presetMode !== undefined) return
       setFilterType(type)
-      clearSelection()
+      resetSelection()
+      emitChange({ ...CLEARED_SELECTION, operator: type })
     },
-    [clearSelection, presetMode]
+    [resetSelection, emitChange, presetMode]
   )
 
   const isInRange = useCallback(
@@ -514,10 +592,6 @@ export function useDateSelector({
     }
   }, [presetMode])
 
-  useEffect(() => {
-    onChange?.(currentValue)
-  }, [currentValue, onChange])
-
   return {
     // State
     periodType,
@@ -539,8 +613,8 @@ export function useDateSelector({
     // Setters
     setPeriodType: handlePeriodTypeChange,
     setFilterType: handleFilterTypeChange,
-    setSelectedDate,
-    setSelectedEndDate,
+    setSelectedDate: updateSelectedDate,
+    setSelectedEndDate: updateSelectedEndDate,
     setCalendarMonth,
     setHoverDate,
 
