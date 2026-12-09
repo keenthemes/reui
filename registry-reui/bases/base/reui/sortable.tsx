@@ -10,6 +10,7 @@ import {
   isValidElement,
   useCallback,
   useContext,
+  useId,
   useMemo,
   useState,
   useSyncExternalStore,
@@ -165,6 +166,9 @@ function Sortable<T>({
   ...props
 }: SortableRootProps<T>) {
   const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null)
+  // A stable id keeps the generated aria-describedby ids equal on the server
+  // and the client.
+  const dndContextId = useId()
   const mounted = useSyncExternalStore(
     subscribeToNothing,
     getIsMounted,
@@ -276,6 +280,7 @@ function Sortable<T>({
   return (
     <SortableInternalContext.Provider value={contextValue}>
       <DndContext
+        id={dndContextId}
         sensors={sensors}
         modifiers={modifiers}
         accessibility={accessibility}
