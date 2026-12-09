@@ -356,7 +356,7 @@ function SortableItem({
         "data-slot": "sortable-item",
         "data-value": value,
         "data-dragging": isSortableDragging,
-        "data-disabled": disabled,
+        "data-disabled": disabled ? "" : undefined,
         ref: setNodeRef,
         style,
         ...attributes,
@@ -400,7 +400,7 @@ function SortableItemHandle({
   const defaultProps = {
     "data-slot": "sortable-item-handle",
     "data-dragging": isDragging,
-    "data-disabled": disabled,
+    "data-disabled": disabled ? "" : undefined,
     ...listeners,
     className: cn(
       cursor && (isDragging ? "cursor-grabbing!" : "cursor-grab!"),
