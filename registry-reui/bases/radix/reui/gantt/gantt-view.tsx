@@ -4234,7 +4234,10 @@ function sameChips(a: OffscreenChip[], b: OffscreenChip[]): boolean {
         chip.id === b[i].id &&
         chip.side === b[i].side &&
         chip.top === b[i].top &&
-        chip.target === b[i].target
+        chip.target === b[i].target &&
+        chip.color === b[i].color &&
+        chip.label === b[i].label &&
+        chip.startMs === b[i].startMs
     )
   )
 }
