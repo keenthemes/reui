@@ -103,26 +103,34 @@ function wasRecentChipPress(): boolean {
 }
 
 /**
- * Registry of in-flight gesture cancels. A gesture measures its surface (day
- * columns and cells) once at activation and then lives on window listeners, so
- * the CALENDAR - not the chip, chips legitimately unmount mid-gesture (lane
+ * Registry of in-flight gesture cancels, each tagged with the calendar
+ * instance that started it. A gesture measures its surface (day columns and
+ * cells) once at activation and then lives on window listeners, so the
+ * CALENDAR - not the chip, chips legitimately unmount mid-gesture (lane
  * repacking, a "+N more" popover closing) - is what must be able to abort it.
  * Cancel fully reverts: listeners, overlays and the body drag state all clear,
  * and no update is committed.
  */
-const activeGestureCancels = new Set<() => void>()
+const activeGestureCancels = new Map<() => void, object>()
 
-/** Cancel (and fully revert) every in-flight event calendar pointer gesture. */
-function cancelActiveEventCalendarGestures(): void {
-  for (const cancel of [...activeGestureCancels]) cancel()
+/**
+ * Cancel (and fully revert) the in-flight pointer gesture of one calendar
+ * instance, or of every calendar when no instance is given.
+ */
+function cancelActiveEventCalendarGestures(instance?: object): void {
+  for (const [cancel, owner] of [...activeGestureCancels]) {
+    if (instance === undefined || owner === instance) cancel()
+  }
 }
 
 /**
- * Mounted-consumer count for the gestures hook. Every chip holds one, so only
- * the LAST consumer leaving means the calendar itself is gone; aborting when
- * any single chip unmounts would kill a drag the user is still holding.
+ * Mounted-consumer count of the gestures hook, per calendar instance. Every
+ * chip holds one, so only the LAST consumer of an instance leaving means that
+ * calendar itself is gone; aborting when any single chip unmounts would kill a
+ * drag the user is still holding, and counting across instances would keep a
+ * removed calendar's gesture alive while another calendar is still mounted.
  */
-let gestureConsumers = 0
+const gestureConsumers = new WeakMap<object, number>()
 
 /**
  * Snap a translate offset to the device pixel grid. The cursor-following
@@ -935,7 +943,7 @@ function beginGesture<TData>(config: BeginGestureConfig<TData>) {
   // reaches activate() to arm its own blur cancel
   if (active) window.addEventListener("blur", onWindowBlur)
   window.addEventListener("keydown", onKeyDown, true)
-  activeGestureCancels.add(cancel)
+  activeGestureCancels.set(cancel, instance)
 
   // Touch: long-press activation (movement past tolerance cancels above)
   if (isTouch && !active) {
@@ -966,12 +974,13 @@ function useEventCalendarGestures<TData = unknown>() {
   // legitimately unmount mid-gesture, so only the LAST consumer leaving - the
   // calendar itself going away - aborts.
   useEffect(() => {
-    gestureConsumers += 1
+    gestureConsumers.set(instance, (gestureConsumers.get(instance) ?? 0) + 1)
     return () => {
-      gestureConsumers -= 1
-      if (gestureConsumers === 0) cancelActiveEventCalendarGestures()
+      const remaining = (gestureConsumers.get(instance) ?? 1) - 1
+      gestureConsumers.set(instance, remaining)
+      if (remaining === 0) cancelActiveEventCalendarGestures(instance)
     }
-  }, [])
+  }, [instance])
 
   const canDrag = useCallback(
     (segment: EventCalendarSegment<TData>) => {
