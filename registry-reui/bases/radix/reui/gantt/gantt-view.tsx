@@ -3563,6 +3563,10 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
       data-gantt-bar-start-ms={bars?.extent?.startMs}
       data-drop-target={dragTarget ?? undefined}
       data-selected={selected || undefined}
+      // The track is a pointer surface, not a button, so it is a labelled
+      // group like the event calendar's day column.
+      role="group"
+      aria-label={row.resource.title}
       className={cn(
         "data-hover:bg-muted/30 data-selected:bg-primary/5 data-selected:data-hover:bg-primary/5 relative w-full min-w-0",
         // The ring is pointer-events-none, so a cursor set on IT can never be
