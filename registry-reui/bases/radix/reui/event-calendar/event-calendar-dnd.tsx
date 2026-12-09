@@ -10,6 +10,7 @@ import {
   type EventCalendarInstance,
 } from "@/registry-reui/bases/radix/reui/event-calendar/event-calendar"
 import {
+  isBarOccurrence,
   snapMinutes,
   toZoned,
   zonedStartOfDay,
@@ -367,11 +368,7 @@ function beginGesture<TData>(config: BeginGestureConfig<TData>) {
   let lastPointer: PointerEvent = startEvent
 
   const occurrence = segment?.occurrence
-  const isBar = occurrence
-    ? occurrence.allDay ||
-      occurrence.end.getTime() - occurrence.start.getTime() >
-        24 * 60 * 60 * 1000
-    : false
+  const isBar = occurrence ? isBarOccurrence(occurrence, timeZone) : false
 
   // Preserve the grab offset so the event does not jump to the pointer
   let grabOffsetMin = 0
