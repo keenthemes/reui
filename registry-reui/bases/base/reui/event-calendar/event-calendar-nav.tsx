@@ -150,6 +150,7 @@ function EventCalendarNavToday({
         data-active={isToday || undefined}
         className={cn(nav.className, className)}
         onClick={today}
+        nativeButton={!render}
         render={render}
         {...props}
       >
@@ -180,6 +181,7 @@ function EventCalendarNavPrev({
         aria-label={settings.i18n.labels.previous}
         className={cn(nav.className, className)}
         onClick={prev}
+        nativeButton={!render}
         render={render}
         {...props}
       >
@@ -220,6 +222,7 @@ function EventCalendarNavNext({
         aria-label={settings.i18n.labels.next}
         className={cn(nav.className, className)}
         onClick={next}
+        nativeButton={!render}
         render={render}
         {...props}
       >
