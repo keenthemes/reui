@@ -40,6 +40,7 @@ import {
   getFilterField,
   isFilterFieldPickable,
   joinFilterPath,
+  splitFilterPath,
 } from "@/registry-reui/bases/radix/reui/filters/filters-lib"
 import {
   getFilterArity,
@@ -772,12 +773,15 @@ function FilterAdvancedRowImpl<V, O>({
   }, [fieldAutoOpen, pickerOpen, locked, focusStore, rule.id])
 
   // Re-seed on each open, so a browse that was abandoned last time does not
-  // decide where this one starts.
+  // decide where this one starts. The effect reads the path by value: a query
+  // rebuilt on every render carries a new `rule.path` array each time, and
+  // depending on that identity reset the open picker.
+  const rulePathKey = joinFilterPath(rule.path)
   React.useEffect(() => {
     if (!pickerOpen) return
-    setPickerPath(rule.path.slice(0, -1))
+    setPickerPath(splitFilterPath(rulePathKey).slice(0, -1))
     setPickerQuery("")
-  }, [pickerOpen, rule.path])
+  }, [pickerOpen, rulePathKey])
 
   /*
    * The focus handoff to the condition, and THE ONE PLACE the twins cannot
