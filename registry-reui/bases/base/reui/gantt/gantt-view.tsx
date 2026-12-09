@@ -1975,6 +1975,19 @@ function GanttView({
   // Panning suppresses the placement hints (scroll intent, not create intent)
   const [isPanning, setIsPanning] = useState(false)
 
+  // The grid shows one schedule hint. The row that owns it registers its
+  // clear function here, so a row that claims the hint clears the previous
+  // owner, and a scroll clears it too (scrolling moves rows under a still
+  // pointer without sending pointerleave to the row that slid away).
+  const hintOwnerRef = useRef<(() => void) | null>(null)
+  useEffect(() => {
+    const viewport = getPaneViewport(timelinePaneRef.current)
+    if (!viewport) return
+    const clearHint = () => hintOwnerRef.current?.()
+    viewport.addEventListener("scroll", clearHint, { passive: true })
+    return () => viewport.removeEventListener("scroll", clearHint)
+  }, [viewConfig.scrollbars, scale])
+
   // ----- tree-row drag reorder (mirrors the event engine: live validity,
   // destructive styling when invalid, Esc cancel, commit via callback) -----
   const [reorder, setReorder] = useState<TimelineReorderState | null>(null)
@@ -2538,6 +2551,7 @@ function GanttView({
             rowBorder={gridLines.horizontal}
             selected={selectedSet.has(row.resource.id)}
             resolveHintStop={resolveHintStop}
+            hintOwnerRef={hintOwnerRef}
             isPanning={isPanning}
             laneHeightRem={laneHeightRem}
             laneGapRem={laneGapRem}
@@ -3321,6 +3335,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
   rowBorder,
   selected,
   resolveHintStop,
+  hintOwnerRef,
   isPanning,
   laneHeightRem,
   laneGapRem,
@@ -3340,6 +3355,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
   resolveHintStop: (
     fraction: number
   ) => { index: number; center: number; ms: number; endMs: number } | null
+  hintOwnerRef: React.RefObject<(() => void) | null>
   isPanning: boolean
   laneHeightRem: number
   laneGapRem: number
@@ -3369,6 +3385,16 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
     ms: number
     endMs: number
   } | null>(null)
+  // Claiming the hint clears the row that showed it before, so the grid never
+  // shows two hints at once.
+  const clearHint = useCallback(() => setHintStop(null), [])
+  const offerHint = (next: typeof hintStop) => {
+    if (next && hintOwnerRef.current !== clearHint) {
+      hintOwnerRef.current?.()
+      hintOwnerRef.current = clearHint
+    }
+    setHintStop(next)
+  }
   // Gated on an active hint: rows without one read a stable false, so a
   // gesture starting/ending anywhere doesn't re-render every row.
   const hintSuppressed = useGanttSelector<unknown, boolean>(
@@ -3683,7 +3709,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
             true)
         const next = allowed ? stop : null
         // state changes only when the cursor crosses into another unit
-        if (next?.index !== hintStop?.index) setHintStop(next)
+        if (next?.index !== hintStop?.index) offerHint(next)
       }}
       onPointerLeave={() => {
         if (hintStop) setHintStop(null)
