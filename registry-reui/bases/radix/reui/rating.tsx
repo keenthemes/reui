@@ -105,7 +105,7 @@ function Rating({
   }
 
   const renderStars = () => {
-    const stars = []
+    const stars: React.ReactElement[] = []
 
     for (let i = 1; i <= maxRating; i++) {
       const filled = displayRating >= i
