@@ -1264,6 +1264,7 @@ export function DateSelector({
             {(inputHint ? inputValue : displayValue) && (
               <button
                 type="button"
+                aria-label={mergedI18n.clear}
                 onClick={clearSelection}
                 className={cn(
                   // Base Styles
