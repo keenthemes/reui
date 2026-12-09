@@ -54,6 +54,7 @@ function Rating({
   showValue = false,
   editable = false,
   onRatingChange,
+  getStarLabel = (value, max) => `${value} of ${max}`,
   ...props
 }: React.ComponentProps<"div"> &
   VariantProps<typeof ratingVariants> & {
@@ -81,6 +82,10 @@ function Rating({
      * Callback function called when rating changes
      */
     onRatingChange?: (rating: number) => void
+    /**
+     * Returns the accessible name of a star button when the rating is editable
+     */
+    getStarLabel?: (rating: number, maxRating: number) => string
   }) {
   const [hoveredRating, setHoveredRating] = useState<number | null>(null)
   const displayRating =
@@ -114,11 +119,26 @@ function Rating({
         ? (displayRating - (i - 1)) * 100
         : 0
 
+      const Star = editable ? "button" : "div"
+
       stars.push(
-        <div
+        <Star
           key={i}
-          className={cn("relative", editable && "cursor-pointer")}
-          onClick={() => handleStarClick(i)}
+          {...(editable
+            ? {
+                type: "button" as const,
+                "aria-label": getStarLabel(i, maxRating),
+                "aria-pressed": rating >= i,
+                onClick: () => handleStarClick(i),
+                onFocus: () => handleStarMouseEnter(i),
+                onBlur: handleStarMouseLeave,
+              }
+            : {})}
+          className={cn(
+            "relative",
+            editable &&
+              "cursor-pointer rounded-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          )}
           onMouseEnter={() => handleStarMouseEnter(i)}
           onMouseLeave={handleStarMouseLeave}
         >
@@ -134,8 +154,8 @@ function Rating({
           />
 
           {/* Filled star */}
-          <div
-            className="absolute inset-0 overflow-hidden"
+          <span
+            className="absolute inset-0 block overflow-hidden"
             style={{
               width: filled ? "100%" : `${fillPercentage}%`,
             }}
@@ -152,8 +172,8 @@ function Rating({
                 "fill-yellow-400 text-yellow-400"
               )}
             />
-          </div>
-        </div>
+          </span>
+        </Star>
       )
     }
 
