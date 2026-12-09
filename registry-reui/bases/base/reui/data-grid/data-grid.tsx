@@ -828,6 +828,12 @@ export interface DataGridProps<
   children?: ReactNode
   onRowClick?: (row: TData) => void
   /**
+   * Names a row for assistive technology: the row select checkbox is labelled
+   * with it ("Select row Alice") so every checkbox has a distinct accessible
+   * name. Absent or empty: the row's 1-based position is used.
+   */
+  getRowLabel?: (row: TData) => string | null | undefined
+  /**
    * Receives every spreadsheet write batch (paste, cut, clear, fill, edit).
    * Served through the props getter like `onRowClick`, so an inline identity
    * never republishes the context. Absent: copy still works, writes no-op.

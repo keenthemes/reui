@@ -423,6 +423,7 @@ The root component that provides the table context.
 | `allRowsLoadedMessage` | `ReactNode \| string`     | `"All records loaded"` | Message to display when virtual infinite scroll reaches the end.       |
 | `emptyMessage`         | `ReactNode \| string`     | `"No data available"`  | Message to display when the table is empty.                            |
 | `onRowClick`           | `(row: TData) => void`    | -                      | Callback function triggered when a row is clicked.                     |
+| `getRowLabel`          | `(row: TData) => string \| null \| undefined` | - | Names a row for assistive technology. The row select checkbox is labelled "Select row {label}"; without it the row's 1-based position is used. |
 | `onCellsChange`        | `(details: DataGridCellsChangeDetails<TData>) => void` | - | Receives every spreadsheet write batch (paste, cut, clear, fill, edit). See `DataGridCellSelection`. |
 | `onCellEditRequest`    | `(request: DataGridCellEditRequest<TData>) => void` | - | Opens your editor from the keyboard: Enter, F2, or typing on the focused cell. See `DataGridCellSelection`. |
 | `onCellSelectionChange` | `(snapshot: DataGridCellSelectionSnapshot) => void` | - | Fires on every selection change with the focused cell, the bounds, the active bound and the visible cell count, so a count or formula bar needs no TanStack internals. |
