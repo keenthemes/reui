@@ -379,7 +379,7 @@ function SortableItem({
         data-slot="sortable-item"
         data-value={value}
         data-dragging={isSortableDragging}
-        data-disabled={disabled}
+        data-disabled={disabled ? "" : undefined}
         ref={setNodeRef}
         style={style}
         {...attributes}
@@ -416,7 +416,7 @@ function SortableItemHandle({
     <Comp
       data-slot="sortable-item-handle"
       data-dragging={isDragging}
-      data-disabled={disabled}
+      data-disabled={disabled ? "" : undefined}
       {...listeners}
       className={cn(
         cursor && (isDragging ? "cursor-grabbing!" : "cursor-grab!"),

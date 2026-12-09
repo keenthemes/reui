@@ -753,7 +753,7 @@ function KanbanColumn({
         data-slot="kanban-column"
         data-value={value}
         data-dragging={isSortableDragging}
-        data-disabled={disabled}
+        data-disabled={disabled ? "" : undefined}
         ref={setNodeRef}
         style={style}
         className={cn(
@@ -791,7 +791,7 @@ function KanbanColumnHandle({
     <Comp
       data-slot="kanban-column-handle"
       data-dragging={isDragging}
-      data-disabled={disabled}
+      data-disabled={disabled ? "" : undefined}
       {...attributes}
       {...listeners}
       className={cn(
@@ -873,7 +873,7 @@ function KanbanItem({
         data-slot="kanban-item"
         data-value={value}
         data-dragging={isSortableDragging}
-        data-disabled={disabled}
+        data-disabled={disabled ? "" : undefined}
         ref={setNodeRef}
         style={style}
         {...attributes}
@@ -910,7 +910,7 @@ function KanbanItemHandle({
     <Comp
       data-slot="kanban-item-handle"
       data-dragging={isDragging}
-      data-disabled={disabled}
+      data-disabled={disabled ? "" : undefined}
       {...listeners}
       className={cn(
         cursor && (isDragging ? "cursor-grabbing!" : "cursor-grab!"),

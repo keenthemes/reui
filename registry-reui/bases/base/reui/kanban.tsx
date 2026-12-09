@@ -729,7 +729,7 @@ function KanbanColumn({
         "data-slot": "kanban-column",
         "data-value": value,
         "data-dragging": isSortableDragging,
-        "data-disabled": disabled,
+        "data-disabled": disabled ? "" : undefined,
         ref: setNodeRef,
         style,
         className: cn(
@@ -779,7 +779,7 @@ function KanbanColumnHandle({
   const defaultProps = {
     "data-slot": "kanban-column-handle",
     "data-dragging": isDragging,
-    "data-disabled": disabled,
+    "data-disabled": disabled ? "" : undefined,
     ...attributes,
     ...listeners,
     className: cn(
@@ -847,7 +847,7 @@ function KanbanItem({
         "data-slot": "kanban-item",
         "data-value": value,
         "data-dragging": isSortableDragging,
-        "data-disabled": disabled,
+        "data-disabled": disabled ? "" : undefined,
         ref: setNodeRef,
         style,
         ...attributes,
@@ -891,7 +891,7 @@ function KanbanItemHandle({
   const defaultProps = {
     "data-slot": "kanban-item-handle",
     "data-dragging": isDragging,
-    "data-disabled": disabled,
+    "data-disabled": disabled ? "" : undefined,
     ...listeners,
     className: cn(
       cursor && (isDragging ? "cursor-grabbing!" : "cursor-grab!"),
