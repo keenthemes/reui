@@ -570,18 +570,18 @@ function getFileType(value: string): FileTypeName | (string & {}) {
   // "#" can be part of a plain name ("invoice #12.pdf"), so outside a URL it
   // starts a query only when the value does not already end like a name.
   if (URL_ORIGIN.test(input)) {
-    input = input.split(/[?#]/)[0].replace(URL_ORIGIN, "")
+    input = (input.split(/[?#]/)[0] ?? "").replace(URL_ORIGIN, "")
     if (input === "/") return "empty"
   } else if (!NAME_END.test(input)) {
-    input = input.split(/[?#]/)[0]
+    input = input.split(/[?#]/)[0] ?? ""
   }
   if (!input) return "empty"
   if (input.endsWith("/") || input.endsWith("\\")) return "folder"
 
-  const mime = input.split(";")[0].trim()
+  const mime = (input.split(";")[0] ?? "").trim()
   if (MIME_PATTERN.test(mime)) {
-    if (has(MIME_TYPES, mime)) return MIME_TYPES[mime]
-    const [family, subtype] = mime.split("/")
+    if (has(MIME_TYPES, mime)) return MIME_TYPES[mime] ?? "empty"
+    const [family = "", subtype = ""] = mime.split("/")
     // A known extension after a dot makes it a storage key ("image/a.png").
     const tail = subtype.slice(subtype.lastIndexOf(".") + 1)
     if (subtype.includes(".") && has(extensions, tail)) return tail
@@ -590,18 +590,22 @@ function getFileType(value: string): FileTypeName | (string & {}) {
       has(extensions, subtype) &&
       (family === "application" ||
         family === "text" ||
-        extensions[subtype].category === family)
+        extensions[subtype]?.category === family)
     ) {
       return subtype
     }
-    return has(MIME_FAMILIES, family) ? MIME_FAMILIES[family] : "empty"
+    return has(MIME_FAMILIES, family)
+      ? (MIME_FAMILIES[family] ?? "empty")
+      : "empty"
   }
 
   const name = input.split(/[\\/]/).pop() ?? ""
-  if (has(FILE_NAMES, name)) return FILE_NAMES[name]
+  if (has(FILE_NAMES, name)) return FILE_NAMES[name] ?? "empty"
   const dot = name.lastIndexOf(".")
   const extension = name.slice(dot + 1)
-  if (has(EXTENSION_ALIASES, extension)) return EXTENSION_ALIASES[extension]
+  if (has(EXTENSION_ALIASES, extension)) {
+    return EXTENSION_ALIASES[extension] ?? "empty"
+  }
   if (!has(extensions, extension)) {
     const match = NAME_PATTERNS.find(([pattern]) => pattern.test(name))
     if (match) return match[1]
