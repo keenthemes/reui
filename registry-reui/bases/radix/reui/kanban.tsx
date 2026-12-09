@@ -7,6 +7,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -204,6 +205,9 @@ function Kanban<T>({
   const columns = value
   const setColumns = onValueChange
   const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null)
+  // A stable id keeps the generated aria-describedby ids equal on the server
+  // and the client.
+  const dndContextId = useId()
 
   // Always-current mirrors so the drag handlers can read fresh values without
   // widening their dependency arrays (keeps handler identity stable). The
@@ -634,6 +638,7 @@ function Kanban<T>({
   return (
     <KanbanContext.Provider value={contextValue}>
       <DndContext
+        id={dndContextId}
         sensors={sensors}
         modifiers={modifiers}
         accessibility={accessibility}
