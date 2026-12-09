@@ -1023,6 +1023,10 @@ function DataGridTableVirtual<TData extends object>({
     viewportElements.containerElement,
   ])
 
+  // The effect reads only the last rendered index, a number that changes with
+  // scrolling, instead of the virtualItems array, which is rebuilt every render.
+  const lastVirtualItemIndex = virtualItems[virtualItems.length - 1]?.index
+
   useEffect(() => {
     if (
       !isVirtualizationEnabled ||
@@ -1033,12 +1037,14 @@ function DataGridTableVirtual<TData extends object>({
       return
     }
 
-    const lastItem = virtualItems[virtualItems.length - 1]
-    if (!lastItem) return
+    if (lastVirtualItemIndex === undefined) return
 
     if (fetchMoreFiredAtCountRef.current === centerRows.length) return
 
-    if (lastItem.index >= centerRows.length - 1 - resolvedFetchMoreOffset) {
+    if (
+      lastVirtualItemIndex >=
+      centerRows.length - 1 - resolvedFetchMoreOffset
+    ) {
       fetchMoreFiredAtCountRef.current = centerRows.length
       onFetchMore?.()
     }
@@ -1048,9 +1054,9 @@ function DataGridTableVirtual<TData extends object>({
     isFetchingMore,
     isInfiniteMode,
     isVirtualizationEnabled,
+    lastVirtualItemIndex,
     onFetchMore,
     resolvedFetchMoreOffset,
-    virtualItems,
   ])
 
   // The header re-renders only when its real inputs move: the table
