@@ -2891,7 +2891,10 @@ function DataGridTableBodyRows<TData extends object>({
     props.tableLayout?.rowsPinnable
   )
 
-  if (!resolvedRows.length) return <DataGridTableEmpty />
+  // A draft row passed as appendRow takes the place of the empty placeholder.
+  if (!resolvedRows.length) {
+    return props.appendRow ? null : <DataGridTableEmpty />
+  }
 
   return (
     <>

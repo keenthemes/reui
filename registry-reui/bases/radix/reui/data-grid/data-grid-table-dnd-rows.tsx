@@ -403,7 +403,10 @@ function DataGridTableDndRowsBody<TData extends object>({
     )
   }
 
-  if (!table.getRowModel().rows.length) return <DataGridTableEmpty />
+  // A draft row passed as appendRow takes the place of the empty placeholder.
+  if (!table.getRowModel().rows.length) {
+    return props.appendRow ? null : <DataGridTableEmpty />
+  }
 
   return (
     <SortableContext items={dataIds} strategy={sortingStrategy}>
