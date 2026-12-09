@@ -691,9 +691,9 @@ function EventCalendarResourceColumn({
           <div
             key={segment.occurrence.key}
             // min-h keeps 15-min chips readable (Google-style: the block may
-            // slightly outgrow its true window); hover raises a squeezed
+            // slightly outgrow its true window); hover, focus and selection raise a squeezed
             // cascade chip above its overlapping neighbors
-            className="absolute z-(--ec-z) min-h-(--ec-event-min-h,1.5rem) px-0.5 hover:z-40"
+            className="absolute z-(--ec-z) min-h-(--ec-event-min-h,1.5rem) px-0.5 hover:z-40 focus-within:z-40 has-[[data-selected]]:z-40"
             style={
               {
                 ...minuteBlockStyle(startMin, endMin, boundsStartMin),
