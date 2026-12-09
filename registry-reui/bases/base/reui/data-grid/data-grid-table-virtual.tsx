@@ -507,7 +507,7 @@ function DataGridTableVirtualBody<TData extends object>({
   measureRowRef,
   centerColumnWindow,
 }: VirtualBodyProps<TData>) {
-  const { isLoading } = useDataGrid()
+  const { isLoading, props } = useDataGrid()
   const totalRows = topRows.length + centerRows.length + bottomRows.length
 
   if (!totalRows) {
@@ -524,7 +524,8 @@ function DataGridTableVirtualBody<TData extends object>({
       )
     }
 
-    return <DataGridTableEmpty />
+    // A draft row passed as appendRow takes the place of the empty placeholder.
+    return props.appendRow ? null : <DataGridTableEmpty />
   }
 
   const hasCenterRows = centerRows.length > 0
