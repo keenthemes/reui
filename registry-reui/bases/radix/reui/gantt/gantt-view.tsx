@@ -1424,8 +1424,11 @@ function GanttView({
         if (e.ctrlKey || e.metaKey) return
         if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return
         const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
+        const before = timelineViewport.scrollTop
         timelineViewport.scrollTop += dy
-        e.preventDefault()
+        // At the top or bottom edge nothing moved: leave the event alone so
+        // the page can scroll on.
+        if (timelineViewport.scrollTop !== before) e.preventDefault()
       }
       treeViewport.addEventListener("wheel", onWheel, { passive: false })
       unforward = () => treeViewport.removeEventListener("wheel", onWheel)
@@ -1458,6 +1461,8 @@ function GanttView({
           0,
           Math.min(max, timelineViewport.scrollTop + e.deltaY * unit)
         )
+        // Already at an edge: let the page scroll on instead of trapping it.
+        if (next === timelineViewport.scrollTop) return
         e.preventDefault()
         timelineViewport.scrollTop = next
         treeViewport.scrollTop = next
