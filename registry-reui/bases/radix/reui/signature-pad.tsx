@@ -975,6 +975,7 @@ function SignaturePadArea({
       aria-describedby={describedBy ? `${describedBy} ${statusId}` : statusId}
       tabIndex={config.interactive ? 0 : -1}
       data-slot="signature-pad-area"
+      data-vaul-no-drag
       data-variant={variant}
       data-empty={api.isEmpty || undefined}
       data-drawing={api.isDrawing || undefined}
