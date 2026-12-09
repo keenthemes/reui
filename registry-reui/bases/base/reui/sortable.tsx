@@ -10,6 +10,7 @@ import {
   isValidElement,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   useSyncExternalStore,
@@ -34,6 +35,7 @@ import {
   TouchSensor,
   useSensor,
   useSensors,
+  type DraggableAttributes,
   type DraggableSyntheticListeners,
 } from "@dnd-kit/core"
 import {
@@ -53,16 +55,22 @@ import { cn } from "cn"
 
 // Sortable Item Context
 const SortableItemContext = createContext<{
+  attributes: DraggableAttributes
   listeners: DraggableSyntheticListeners | undefined
+  registerHandle: () => () => void
   isDragging?: boolean
   disabled?: boolean
 }>({
+  attributes: {} as DraggableAttributes,
   listeners: undefined,
+  registerHandle: () => () => {},
   isDragging: false,
   disabled: false,
 })
 
 const IsOverlayContext = createContext(false)
+
+const noopRegisterHandle = () => () => {}
 
 const SortableInternalContext = createContext<{
   activeId: UniqueIdentifier | null
@@ -339,6 +347,15 @@ function SortableItem({
     animateLayoutChanges,
   })
 
+  // A separate handle takes the dnd-kit attributes so that the focusable
+  // element is the one that carries the keyboard listeners.
+  const [handleCount, setHandleCount] = useState(0)
+  const registerHandle = useCallback(() => {
+    setHandleCount((count) => count + 1)
+    return () => setHandleCount((count) => count - 1)
+  }, [])
+  const hasHandle = handleCount > 0
+
   const style = {
     transition,
     transform: CSS.Transform.toString(transform),
@@ -359,7 +376,7 @@ function SortableItem({
         "data-disabled": disabled,
         ref: setNodeRef,
         style,
-        ...attributes,
+        ...(hasHandle ? {} : attributes),
         className: cn(
           isSortableDragging && "opacity-50 z-50",
           disabled && "opacity-50",
@@ -372,8 +389,20 @@ function SortableItem({
     <SortableItemContext.Provider
       value={
         isOverlay
-          ? { listeners: undefined, isDragging: true, disabled: false }
-          : { listeners, isDragging: isSortableDragging, disabled }
+          ? {
+              attributes: {} as DraggableAttributes,
+              listeners: undefined,
+              registerHandle: noopRegisterHandle,
+              isDragging: true,
+              disabled: false,
+            }
+          : {
+              attributes,
+              listeners,
+              registerHandle,
+              isDragging: isSortableDragging,
+              disabled,
+            }
       }
     >
       {useRender({
@@ -395,12 +424,16 @@ function SortableItemHandle({
   cursor = true,
   ...props
 }: SortableItemHandleProps) {
-  const { listeners, isDragging, disabled } = useContext(SortableItemContext)
+  const { attributes, listeners, registerHandle, isDragging, disabled } =
+    useContext(SortableItemContext)
+
+  useEffect(() => registerHandle(), [registerHandle])
 
   const defaultProps = {
     "data-slot": "sortable-item-handle",
     "data-dragging": isDragging,
     "data-disabled": disabled,
+    ...attributes,
     ...listeners,
     className: cn(
       cursor && (isDragging ? "cursor-grabbing!" : "cursor-grab!"),
