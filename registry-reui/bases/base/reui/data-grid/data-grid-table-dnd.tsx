@@ -492,7 +492,10 @@ function DataGridTableDnd<TData extends object>({
           <DataGridTableHead>
             {mergedHeaderGroups.map((headerGroup, index) => {
               return (
-                <DataGridTableHeadRow key={index} rowId={headerGroup.id}>
+                <DataGridTableHeadRow
+                  key={headerGroup.id}
+                  rowId={headerGroup.id}
+                >
                   <SortableContext
                     items={table.state.columnOrder}
                     strategy={horizontalListSortingStrategy}

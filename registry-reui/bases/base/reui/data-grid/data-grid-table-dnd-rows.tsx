@@ -705,7 +705,10 @@ function DataGridTableDndRows<TData extends object>({
               }
 
               return (
-                <DataGridTableHeadRow key={index} rowId={headerGroup.id}>
+                <DataGridTableHeadRow
+                  key={headerGroup.id}
+                  rowId={headerGroup.id}
+                >
                   {/* Every row follows DataGridTableBase's colgroup, which
                       puts the fill col between the center and end-pinned
                       groups; a fill cell appended last hands its width to
