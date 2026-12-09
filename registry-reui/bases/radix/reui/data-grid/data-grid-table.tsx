@@ -101,6 +101,20 @@ function getDataGridTreeIndentStyle<TData extends object>(
   } as CSSProperties
 }
 
+/**
+ * True when the event came from a control inside the row that handles its own
+ * click, such as a button, link, input or checkbox. Those clicks must not
+ * also fire onRowClick.
+ */
+function isDataGridInteractiveTarget(target: EventTarget | null) {
+  const element = target as Element | null
+  if (typeof element?.closest !== "function") return false
+
+  return !!element.closest(
+    'a, button, input, select, textarea, summary, label, [role="button"], [role="checkbox"], [role="link"], [role="menuitem"], [role="switch"], [data-row-click-ignore="true"]'
+  )
+}
+
 function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
   if (!ref) return
 
@@ -2116,6 +2130,7 @@ function DataGridTableBodyRow<TData extends object>({
       }
       onClick={(event) => {
         if (isDataGridPortalEvent(event)) return
+        if (isDataGridInteractiveTarget(event.target)) return
         // Through the getter, as in DataGridTableAddRow.
         context.props.onRowClick?.(row.original)
       }}
