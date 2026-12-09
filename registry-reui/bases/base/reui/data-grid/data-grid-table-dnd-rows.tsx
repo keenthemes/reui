@@ -167,7 +167,7 @@ function DataGridTableDndRowHandle({
       variant="ghost"
       size="icon-sm"
       className={cn(
-        "size-7 cursor-grab opacity-70 hover:bg-transparent hover:opacity-100 active:cursor-grabbing",
+        "size-7 cursor-grab touch-none opacity-70 hover:bg-transparent hover:opacity-100 active:cursor-grabbing",
         className
       )}
       aria-label={i18n.labels.dragToReorderRow}
@@ -580,8 +580,10 @@ function DataGridTableDndRows<TData extends object>({
     : undefined
 
   const sensors = useSensors(
-    useSensor(MouseSensor, {}),
-    useSensor(TouchSensor, {}),
+    // A small activation distance keeps a plain click or tap on the grip
+    // from starting a drag.
+    useSensor(MouseSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(TouchSensor, { activationConstraint: { distance: 4 } }),
     // Keyboard reordering moves one sortable position per keypress instead
     // of the sensor's raw 25px default.
     useSensor(KeyboardSensor, {
