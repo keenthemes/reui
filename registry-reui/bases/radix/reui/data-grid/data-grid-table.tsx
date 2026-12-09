@@ -2682,7 +2682,12 @@ function DataGridTableRowSelect<TData extends object>({
 }: {
   row: Row<DataGridFeatures, TData>
 }) {
-  const { i18n } = useDataGrid()
+  const { i18n, props } = useDataGrid()
+  const rowLabel = props.getRowLabel?.(row.original) || String(row.index + 1)
+  const selectRowLabel =
+    typeof i18n.labels.selectRow === "function"
+      ? i18n.labels.selectRow(rowLabel)
+      : `${i18n.labels.selectRow} ${rowLabel}`
   return (
     <Subscribe source={row.table.atoms.rowSelection}>
       {() => (
@@ -2698,7 +2703,7 @@ function DataGridTableRowSelect<TData extends object>({
               // Selection must not bubble into the row's onRowClick handler.
               event.stopPropagation()
             }}
-            aria-label={i18n.labels.selectRow}
+            aria-label={selectRowLabel}
             className="align-[inherit]"
           />
         </>

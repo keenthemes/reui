@@ -26,7 +26,12 @@ export interface DataGridI18nLabels {
   rowCreate: string
   pinRow: string
   unpinRow: string
-  selectRow: string
+  /**
+   * Accessible name of a row's select checkbox. A string is followed by the
+   * row's label (`getRowLabel`, or its position when that is absent); a
+   * function receives that label and owns the whole phrase and word order.
+   */
+  selectRow: string | ((label: string) => string)
   selectAll: string
   expandRow: string
   collapseRow: string
