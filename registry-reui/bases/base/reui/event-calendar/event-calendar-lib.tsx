@@ -153,14 +153,23 @@ function rangesIntersect(
   a: EventCalendarDateRange,
   b: EventCalendarDateRange
 ): boolean {
-  return a.start < b.end && a.end > b.start
+  return (
+    a.start < b.end &&
+    (a.end > b.start ||
+      (a.end.getTime() === a.start.getTime() && a.start >= b.start))
+  )
 }
 
 function eventsOverlap(
   a: { start: Date; end: Date },
   b: { start: Date; end: Date }
 ): boolean {
-  return a.start < b.end && a.end > b.start
+  // a zero-length `a` has no interior, so it only has to start inside `b`
+  return (
+    a.start < b.end &&
+    (a.end > b.start ||
+      (a.end.getTime() === a.start.getTime() && a.start >= b.start))
+  )
 }
 
 /**
