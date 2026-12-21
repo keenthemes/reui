@@ -1,0 +1,69 @@
+---
+title: Reaction Bar
+description: Emoji reaction chips with counts and reacted state, an add button backed by the Emoji Picker, overflow, and an up/down vote control.
+component: true
+base: base
+---
+
+<ComponentPreview styleName="base-nova" name="c-reaction-bar-1" />
+
+## Installation
+
+```bash
+npx shadcn@latest add @reui/reaction-bar
+```
+
+## Usage
+
+```tsx
+import { ReactionBar, VoteControl } from "@/components/reui/reaction-bar"
+```
+
+```tsx
+<ReactionBar
+  reactions={[
+    { emoji: "👍", label: "thumbs up", count: 12, reacted: true, users: ["Ava", "Ben"] },
+    { emoji: "🎉", label: "party popper", count: 5 },
+  ]}
+  onToggle={async (emoji, reacted) => saveReaction(emoji, reacted)}
+/>
+<VoteControl score={42} vote={1} onVote={async (vote) => saveVote(vote)} />
+```
+
+Both controls update optimistically. If the handler returns a promise that
+rejects, the chip or score rolls back to what it was.
+
+## Examples
+
+### Overflow
+
+<ComponentPreview styleName="base-nova" name="c-reaction-bar-2" />
+
+### Rollback
+
+<ComponentPreview styleName="base-nova" name="c-reaction-bar-3" />
+
+## API Reference
+
+### ReactionBar
+
+| Prop         | Type                                                         | Default | Description                                                  |
+| :----------- | :----------------------------------------------------------- | :------ | :----------------------------------------------------------- |
+| `reactions`  | `Reaction[]`                                                 | -       | **Required**. Emoji, count, reacted state, label, and users. |
+| `onToggle`   | `(emoji: string, reacted: boolean) => void \| Promise<void>` | -       | Fires on toggle and on add. A rejected promise rolls back.   |
+| `maxVisible` | `number`                                                     | `6`     | Chips shown before the rest collapse behind a `+N` button.   |
+| `allowAdd`   | `boolean`                                                    | `true`  | Shows the add button that opens the Emoji Picker.            |
+| `disabled`   | `boolean`                                                    | `false` | Disables every chip and the add button.                      |
+| `className`  | `string`                                                     | -       | Additional CSS classes for the root container.               |
+
+### VoteControl
+
+| Prop          | Type                                            | Default      | Description                                              |
+| :------------ | :---------------------------------------------- | :----------- | :------------------------------------------------------- |
+| `score`       | `number`                                        | -            | **Required**. Current score, including your vote.        |
+| `vote`        | `-1 \| 0 \| 1`                                  | `0`          | The current user vote. Clicking it again clears it.      |
+| `onVote`      | `(vote: -1 \| 0 \| 1) => void \| Promise<void>` | -            | Fires with the next vote. A rejected promise rolls back. |
+| `mode`        | `"up-down" \| "up-only"`                        | `"up-down"`  | `up-only` hides the downvote button.                     |
+| `orientation` | `"vertical" \| "horizontal"`                    | `"vertical"` | Layout of the buttons and score.                         |
+| `disabled`    | `boolean`                                       | `false`      | Disables both buttons.                                   |
+| `className`   | `string`                                        | -            | Additional CSS classes for the root container.           |

@@ -22056,6 +22056,69 @@
       }
     },
     {
+      "name": "c-reaction-bar-1",
+      "type": "registry:block",
+      "title": "Reactions with a vote control.",
+      "description": "Reaction chips with counts, a reacted state, who-reacted tooltips, an add button, and a vertical vote control.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/reaction-bar"
+      ],
+      "files": [
+        {
+          "path": "c-reaction-bar-1.tsx",
+          "type": "registry:block",
+          "target": "components/examples/c-reaction-bar-1.tsx"
+        }
+      ],
+      "meta": {
+        "order": 1,
+        "label": "Basic"
+      }
+    },
+    {
+      "name": "c-reaction-bar-2",
+      "type": "registry:block",
+      "title": "Overflow and horizontal votes.",
+      "description": "Many reactions collapse behind a +N button. Vote controls also run horizontally, with an up-only mode.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/reaction-bar"
+      ],
+      "files": [
+        {
+          "path": "c-reaction-bar-2.tsx",
+          "type": "registry:block",
+          "target": "components/examples/c-reaction-bar-2.tsx"
+        }
+      ],
+      "meta": {
+        "order": 2,
+        "label": "Overflow"
+      }
+    },
+    {
+      "name": "c-reaction-bar-3",
+      "type": "registry:block",
+      "title": "Optimistic rollback.",
+      "description": "The chip updates at once, then rolls back when the save handler rejects.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/reaction-bar"
+      ],
+      "files": [
+        {
+          "path": "c-reaction-bar-3.tsx",
+          "type": "registry:block",
+          "target": "components/examples/c-reaction-bar-3.tsx"
+        }
+      ],
+      "meta": {
+        "order": 3,
+        "label": "Rollback"
+      }
+    },
+    {
       "name": "c-resizable-1",
       "type": "registry:block",
       "title": "Horizontal resizable layout",
@@ -31608,6 +31671,26 @@
           "path": "rating.tsx",
           "type": "registry:ui",
           "target": "components/reui/rating.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reaction-bar",
+      "type": "registry:ui",
+      "title": "Reaction Bar",
+      "description": "Emoji reaction chips with counts, reacted state, an add button backed by the Emoji Picker, overflow, and an up/down VoteControl. Both update optimistically and roll back when the handler rejects.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@reui/emoji-picker",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "reaction-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/reaction-bar.tsx"
         }
       ]
     },

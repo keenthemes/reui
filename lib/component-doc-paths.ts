@@ -20,6 +20,7 @@ export const CANONICAL_COMPONENT_DOC_SLUGS = [
   "number-field",
   "phone-input",
   "rating",
+  "reaction-bar",
   "scrollspy",
   "signature-pad",
   "sortable",

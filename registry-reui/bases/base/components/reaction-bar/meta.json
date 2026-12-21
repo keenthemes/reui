@@ -1,0 +1,26 @@
+[
+  {
+    "name": "c-reaction-bar-1",
+    "title": "Reactions with a vote control.",
+    "label": "Basic",
+    "description": "Reaction chips with counts, a reacted state, who-reacted tooltips, an add button, and a vertical vote control.",
+    "order": 1,
+    "guidance": {
+      "bestFor": "A post or comment footer with emoji reactions and an up/down vote score"
+    }
+  },
+  {
+    "name": "c-reaction-bar-2",
+    "title": "Overflow and horizontal votes.",
+    "label": "Overflow",
+    "description": "Many reactions collapse behind a +N button. Vote controls also run horizontally, with an up-only mode.",
+    "order": 2
+  },
+  {
+    "name": "c-reaction-bar-3",
+    "title": "Optimistic rollback.",
+    "label": "Rollback",
+    "description": "The chip updates at once, then rolls back when the save handler rejects.",
+    "order": 3
+  }
+]

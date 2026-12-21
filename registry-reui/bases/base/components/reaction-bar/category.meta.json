@@ -1,0 +1,22 @@
+{
+  "guidance": {
+    "whenToUse": [
+      "Comment, message, and forum post footers with emoji reactions and counts",
+      "Feedback boards and posts with up/down or up-only voting"
+    ],
+    "whenNotToUse": [
+      {
+        "when": "Picking an emoji to insert into text",
+        "instead": "emoji-picker"
+      },
+      {
+        "when": "A five star score",
+        "instead": "rating"
+      }
+    ],
+    "agentNotes": [
+      "onToggle and onVote may return a promise. The UI updates optimistically and rolls back if it rejects.",
+      "Pass users on a reaction to name who reacted in the tooltip."
+    ]
+  }
+}
