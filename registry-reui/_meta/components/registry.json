@@ -493,6 +493,12 @@
       "count": 12
     },
     {
+      "name": "timer",
+      "label": "Timer",
+      "description": "",
+      "count": 4
+    },
+    {
       "name": "toggle",
       "label": "Toggle",
       "description": "Open-source shadcn toggle components for formatting controls, compact actions, and binary UI states.",
@@ -523,5 +529,5 @@
       "count": 7
     }
   ],
-  "totalComponents": 1264
+  "totalComponents": 1268
 }

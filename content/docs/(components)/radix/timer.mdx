@@ -1,0 +1,73 @@
+---
+title: Timer
+description: Stopwatch and countdown controls that share a single clock, so a page with many rows runs one interval.
+component: true
+base: radix
+---
+
+<ComponentPreview styleName="radix-nova" name="c-timer-1" />
+
+## Installation
+
+```bash
+npx shadcn@latest add @reui/timer
+```
+
+## Usage
+
+```tsx
+import { Countdown, Stopwatch } from "@/components/reui/timer"
+```
+
+```tsx
+<Stopwatch startedAt={startedAt} running onStart={start} onStop={stop} />
+<Countdown dueAt={dueAt} warnBeforeMs={60 * 60 * 1000} />
+```
+
+Both components read from one shared one second clock. The interval only
+runs while a timer is subscribed, so a table with 100 countdown rows still
+runs a single interval, and paused or stopped timers do not subscribe.
+
+## Examples
+
+### Countdown States
+
+<ComponentPreview styleName="radix-nova" name="c-timer-2" />
+
+### Shared Clock Rows
+
+<ComponentPreview styleName="radix-nova" name="c-timer-3" />
+
+### Variants
+
+<ComponentPreview styleName="radix-nova" name="c-timer-4" />
+
+## API Reference
+
+### Stopwatch
+
+| Prop           | Type                       | Default     | Description                                                          |
+| :------------- | :------------------------- | :---------- | :------------------------------------------------------------------- |
+| `startedAt`    | `Date \| number \| string` | -           | When the current run started.                                        |
+| `running`      | `boolean`                  | `false`     | Whether the stopwatch is currently running.                          |
+| `elapsedMs`    | `number`                   | `0`         | Time accumulated by earlier runs, in milliseconds.                   |
+| `variant`      | `"compact" \| "full"`      | `"compact"` | `compact` shows `MM:SS`, `full` shows words like `1h 23m`.           |
+| `showControls` | `boolean`                  | auto        | Show the start and stop button. Defaults on when a handler is given. |
+| `onStart`      | `() => void`               | -           | Called when the start button is pressed.                             |
+| `onStop`       | `() => void`               | -           | Called when the stop button is pressed.                              |
+| `label`        | `string`                   | -           | Accessible name, for example a task title.                           |
+
+### Countdown
+
+| Prop           | Type                       | Default   | Description                                                         |
+| :------------- | :------------------------- | :-------- | :------------------------------------------------------------------ |
+| `dueAt`        | `Date \| number \| string` | -         | **Required**. The deadline the countdown runs towards.              |
+| `pausedAt`     | `Date \| number \| string` | -         | When the clock was paused. Remaining time is frozen at this moment. |
+| `warnBeforeMs` | `number`                   | `3600000` | Remaining time at or below this shows the warning state.            |
+| `locale`       | `string`                   | -         | Locale for the exact deadline shown in the tooltip.                 |
+| `label`        | `string`                   | -         | Accessible name prefix, for example a task title.                   |
+
+The countdown shows a relative label such as `2h 14m left` or
+`Overdue by 12m`, with the exact deadline in the tooltip and accessible
+name. States map to badge variants: on track, warning, breached, and
+paused.

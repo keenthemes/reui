@@ -27999,6 +27999,90 @@
       }
     },
     {
+      "name": "c-timer-1",
+      "type": "registry:block",
+      "title": "Stopwatch with start and stop controls.",
+      "description": "Stopwatch with start and stop controls.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/timer"
+      ],
+      "files": [
+        {
+          "path": "c-timer-1.tsx",
+          "type": "registry:block",
+          "target": "components/examples/c-timer-1.tsx"
+        }
+      ],
+      "meta": {
+        "order": 1,
+        "label": "Stopwatch"
+      }
+    },
+    {
+      "name": "c-timer-2",
+      "type": "registry:block",
+      "title": "Countdown states for deadlines and SLAs.",
+      "description": "Countdown states for deadlines and SLAs.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/timer"
+      ],
+      "files": [
+        {
+          "path": "c-timer-2.tsx",
+          "type": "registry:block",
+          "target": "components/examples/c-timer-2.tsx"
+        }
+      ],
+      "meta": {
+        "order": 2,
+        "label": "Countdown States"
+      }
+    },
+    {
+      "name": "c-timer-3",
+      "type": "registry:block",
+      "title": "Many timers sharing a single clock.",
+      "description": "Many timers sharing a single clock.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/timer"
+      ],
+      "files": [
+        {
+          "path": "c-timer-3.tsx",
+          "type": "registry:block",
+          "target": "components/examples/c-timer-3.tsx"
+        }
+      ],
+      "meta": {
+        "order": 3,
+        "label": "Shared Clock Rows"
+      }
+    },
+    {
+      "name": "c-timer-4",
+      "type": "registry:block",
+      "title": "Compact and full stopwatch variants.",
+      "description": "Compact and full stopwatch variants.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/timer"
+      ],
+      "files": [
+        {
+          "path": "c-timer-4.tsx",
+          "type": "registry:block",
+          "target": "components/examples/c-timer-4.tsx"
+        }
+      ],
+      "meta": {
+        "order": 4,
+        "label": "Variants"
+      }
+    },
+    {
       "name": "c-toggle-1",
       "type": "registry:block",
       "title": "Basic toggle.",
@@ -31720,6 +31804,26 @@
           "path": "timeline.tsx",
           "type": "registry:ui",
           "target": "components/reui/timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timer",
+      "type": "registry:ui",
+      "title": "Timer",
+      "description": "Stopwatch and countdown controls that share a single clock, so a page with many rows runs one interval.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@reui/badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "timer.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/timer.tsx"
         }
       ]
     },
