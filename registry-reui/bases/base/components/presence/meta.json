@@ -1,0 +1,35 @@
+[
+  {
+    "name": "c-presence-1",
+    "title": "Basic presence",
+    "label": "Basic",
+    "description": "Basic presence",
+    "order": 1,
+    "guidance": {
+      "bestFor": "The minimal stack: 3 collaborators with a per-person color ring and an editing, active or idle status dot"
+    }
+  },
+  {
+    "name": "c-presence-2",
+    "title": "Presence with overflow and actions",
+    "label": "Overflow and Actions",
+    "description": "Presence with overflow and actions",
+    "order": 2,
+    "guidance": {
+      "bestFor": "7 collaborators capped at 4 avatars, with a +3 popover listing everyone and Follow and Jump to actions per person",
+      "agentNotes": [
+        "The handlers only set a message line; wire onFollow and onJumpTo to your realtime source and scroll or selection logic"
+      ]
+    }
+  },
+  {
+    "name": "c-presence-3",
+    "title": "Presence with sizes",
+    "label": "Sizes",
+    "description": "Presence with sizes",
+    "order": 3,
+    "guidance": {
+      "bestFor": "The sm, default and lg sizes stacked with the same 3 collaborators to compare avatar and status dot size"
+    }
+  }
+]

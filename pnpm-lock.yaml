@@ -269,6 +269,9 @@ importers:
       '@reui/components-base-popover':
         specifier: workspace:*
         version: link:packages/registry/bases/base/components/popover
+      '@reui/components-base-presence':
+        specifier: workspace:*
+        version: link:packages/registry/bases/base/components/presence
       '@reui/components-base-progress':
         specifier: workspace:*
         version: link:packages/registry/bases/base/components/progress
@@ -530,6 +533,9 @@ importers:
       '@reui/components-radix-popover':
         specifier: workspace:*
         version: link:packages/registry/bases/radix/components/popover
+      '@reui/components-radix-presence':
+        specifier: workspace:*
+        version: link:packages/registry/bases/radix/components/presence
       '@reui/components-radix-progress':
         specifier: workspace:*
         version: link:packages/registry/bases/radix/components/progress
@@ -1812,6 +1818,18 @@ importers:
       date-fns:
         specifier: ^4.1.0
         version: 4.4.0
+      react:
+        specifier: '>=18'
+        version: 19.2.7
+      react-dom:
+        specifier: '>=18'
+        version: 19.2.7(react@19.2.7)
+
+  packages/registry/bases/base/components/presence:
+    dependencies:
+      cn:
+        specifier: ^0.3.0
+        version: 0.3.0
       react:
         specifier: '>=18'
         version: 19.2.7
@@ -3273,6 +3291,18 @@ importers:
       radix-ui:
         specifier: ^1.4.3
         version: 1.6.2(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      react:
+        specifier: '>=18'
+        version: 19.2.7
+      react-dom:
+        specifier: '>=18'
+        version: 19.2.7(react@19.2.7)
+
+  packages/registry/bases/radix/components/presence:
+    dependencies:
+      cn:
+        specifier: ^0.3.0
+        version: 0.3.0
       react:
         specifier: '>=18'
         version: 19.2.7
