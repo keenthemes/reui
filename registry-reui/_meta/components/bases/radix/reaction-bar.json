@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "name": "c-reaction-bar-1",
+      "type": "registry:block",
+      "title": "Reactions with a vote control.",
+      "categories": [
+        "reaction-bar"
+      ],
+      "description": "Reaction chips with counts, a reacted state, who-reacted tooltips, an add button, and a vertical vote control.",
+      "descriptionLong": "Reactions with a vote control. Built with the Reaction Bar component. A free, open source shadcn reaction bar example you can install with npx shadcn@latest add @reui/c-reaction-bar-1 and edit as your own code.",
+      "registryDependencies": [
+        "reaction-bar"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/reaction-bar/c-reaction-bar-1.tsx",
+          "type": "registry:block",
+          "target": "components/examples/c-reaction-bar-1.tsx"
+        }
+      ],
+      "meta": {
+        "order": 1,
+        "label": "Basic"
+      }
+    },
+    {
+      "name": "c-reaction-bar-2",
+      "type": "registry:block",
+      "title": "Overflow and horizontal votes.",
+      "categories": [
+        "reaction-bar"
+      ],
+      "description": "Many reactions collapse behind a +N button. Vote controls also run horizontally, with an up-only mode.",
+      "descriptionLong": "Overflow and horizontal votes. Built with the Reaction Bar component. A free, open source shadcn reaction bar example you can install with npx shadcn@latest add @reui/c-reaction-bar-2 and edit as your own code.",
+      "registryDependencies": [
+        "reaction-bar"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/reaction-bar/c-reaction-bar-2.tsx",
+          "type": "registry:block",
+          "target": "components/examples/c-reaction-bar-2.tsx"
+        }
+      ],
+      "meta": {
+        "order": 2,
+        "label": "Overflow"
+      }
+    },
+    {
+      "name": "c-reaction-bar-3",
+      "type": "registry:block",
+      "title": "Optimistic rollback.",
+      "categories": [
+        "reaction-bar"
+      ],
+      "description": "The chip updates at once, then rolls back when the save handler rejects.",
+      "descriptionLong": "Optimistic rollback. Built with the Reaction Bar component. A free, open source shadcn reaction bar example you can install with npx shadcn@latest add @reui/c-reaction-bar-3 and edit as your own code.",
+      "registryDependencies": [
+        "reaction-bar"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/reaction-bar/c-reaction-bar-3.tsx",
+          "type": "registry:block",
+          "target": "components/examples/c-reaction-bar-3.tsx"
+        }
+      ],
+      "meta": {
+        "order": 3,
+        "label": "Rollback"
+      }
+    }
+  ]
+}

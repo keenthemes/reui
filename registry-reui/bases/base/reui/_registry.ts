@@ -1828,6 +1828,26 @@ export const reui: Registry["items"] = [
     ]
   },
   {
+    "name": "reaction-bar",
+    "type": "registry:ui",
+    "title": "Reaction Bar",
+    "description": "Emoji reaction chips with counts, reacted state, an add button backed by the Emoji Picker, overflow, and an up/down VoteControl. Both update optimistically and roll back when the handler rejects.",
+    "registryDependencies": [
+      "emoji-picker",
+      "tooltip"
+    ],
+    "dependencies": [
+      "cn"
+    ],
+    "files": [
+      {
+        "path": "reui/reaction-bar.tsx",
+        "type": "registry:ui",
+        "target": "components/reui/reaction-bar.tsx"
+      }
+    ]
+  },
+  {
     "name": "scrollspy",
     "type": "registry:ui",
     "title": "Scrollspy",

@@ -373,6 +373,12 @@
       "count": 9
     },
     {
+      "name": "reaction-bar",
+      "label": "Reaction Bar",
+      "description": "Open-source shadcn reaction bar components for emoji reactions, counts, and up/down voting in comments and posts.",
+      "count": 3
+    },
+    {
       "name": "resizable",
       "label": "Resizable",
       "description": "Open-source shadcn resizable components for split panes, workspace layouts, and draggable dividers.",
@@ -523,5 +529,5 @@
       "count": 7
     }
   ],
-  "totalComponents": 1264
+  "totalComponents": 1267
 }

@@ -281,6 +281,9 @@ importers:
       '@reui/components-base-rating':
         specifier: workspace:*
         version: link:packages/registry/bases/base/components/rating
+      '@reui/components-base-reaction-bar':
+        specifier: workspace:*
+        version: link:packages/registry/bases/base/components/reaction-bar
       '@reui/components-base-resizable':
         specifier: workspace:*
         version: link:packages/registry/bases/base/components/resizable
@@ -542,6 +545,9 @@ importers:
       '@reui/components-radix-rating':
         specifier: workspace:*
         version: link:packages/registry/bases/radix/components/rating
+      '@reui/components-radix-reaction-bar':
+        specifier: workspace:*
+        version: link:packages/registry/bases/radix/components/reaction-bar
       '@reui/components-radix-resizable':
         specifier: workspace:*
         version: link:packages/registry/bases/radix/components/resizable
@@ -1878,6 +1884,18 @@ importers:
       sonner:
         specifier: ^2.0.7
         version: 2.0.7(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+
+  packages/registry/bases/base/components/reaction-bar:
+    dependencies:
+      cn:
+        specifier: ^0.3.0
+        version: 0.3.0
+      react:
+        specifier: '>=18'
+        version: 19.2.7
+      react-dom:
+        specifier: '>=18'
+        version: 19.2.7(react@19.2.7)
 
   packages/registry/bases/base/components/resizable:
     dependencies:
@@ -3339,6 +3357,18 @@ importers:
       sonner:
         specifier: ^2.0.7
         version: 2.0.7(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+
+  packages/registry/bases/radix/components/reaction-bar:
+    dependencies:
+      cn:
+        specifier: ^0.3.0
+        version: 0.3.0
+      react:
+        specifier: '>=18'
+        version: 19.2.7
+      react-dom:
+        specifier: '>=18'
+        version: 19.2.7(react@19.2.7)
 
   packages/registry/bases/radix/components/resizable:
     dependencies:
