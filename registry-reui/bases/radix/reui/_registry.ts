@@ -1924,6 +1924,26 @@ export const reui: Registry["items"] = [
     ]
   },
   {
+    "name": "timer",
+    "type": "registry:ui",
+    "title": "Timer",
+    "description": "Stopwatch and countdown controls that share a single clock, so a page with many rows runs one interval.",
+    "registryDependencies": [
+      "badge",
+      "button"
+    ],
+    "dependencies": [
+      "cn"
+    ],
+    "files": [
+      {
+        "path": "reui/timer.tsx",
+        "type": "registry:ui",
+        "target": "components/reui/timer.tsx"
+      }
+    ]
+  },
+  {
     "name": "timeline",
     "type": "registry:ui",
     "title": "Timeline",

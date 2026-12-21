@@ -2146,6 +2146,26 @@
       ]
     },
     {
+      "name": "timer",
+      "type": "registry:ui",
+      "title": "Timer",
+      "description": "Stopwatch and countdown controls that share a single clock, so a page with many rows runs one interval.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@reui/badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "timer.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/timer.tsx"
+        }
+      ]
+    },
+    {
       "name": "tree",
       "type": "registry:ui",
       "title": "Tree",
