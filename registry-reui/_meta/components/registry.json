@@ -349,6 +349,12 @@
       "count": 11
     },
     {
+      "name": "presence",
+      "label": "Presence",
+      "description": "",
+      "count": 3
+    },
+    {
       "name": "progress",
       "label": "Progress",
       "description": "Open-source shadcn progress components for upload progress, goal tracking, and setup steps.",
@@ -523,5 +529,5 @@
       "count": 7
     }
   ],
-  "totalComponents": 1264
+  "totalComponents": 1267
 }

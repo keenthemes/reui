@@ -1,0 +1,23 @@
+{
+  "guidance": {
+    "whenToUse": [
+      "Collaborative documents, boards and record pages that show who else is viewing or editing right now",
+      "A header stack where each person's ring color matches their cursor or selection color",
+      "Overflow lists where a teammate can be followed or jumped to from the same control"
+    ],
+    "whenNotToUse": [
+      {
+        "when": "A static team stack or social proof row with no live status",
+        "instead": "avatar"
+      },
+      {
+        "when": "A workspace members directory with roles, invites and access status",
+        "instead": "solutions/users"
+      }
+    ],
+    "agentNotes": [
+      "Presence is pure UI: pass members from any realtime source, it opens no connection of its own",
+      "Clicking a visible avatar calls onJumpTo, or onFollow when no onJumpTo is given; both actions also appear per person in the overflow list"
+    ]
+  }
+}

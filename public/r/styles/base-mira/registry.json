@@ -2014,6 +2014,27 @@
       ]
     },
     {
+      "name": "presence",
+      "type": "registry:ui",
+      "title": "Presence avatars for live collaborators, with a status ring, a per-person color, an overflow popover and follow or jump to actions.",
+      "description": "Presence avatars for live collaborators, with a status ring, a per-person color, an overflow popover and follow or jump to actions.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "presence.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/presence.tsx"
+        }
+      ]
+    },
+    {
       "name": "rating",
       "type": "registry:ui",
       "title": "Rating",

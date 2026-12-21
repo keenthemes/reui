@@ -1810,6 +1810,27 @@ export const reui: Registry["items"] = [
     ]
   },
   {
+    "name": "presence",
+    "type": "registry:ui",
+    "title": "Presence avatars for live collaborators, with a status ring, a per-person color, an overflow popover and follow or jump to actions.",
+    "description": "Presence avatars for live collaborators, with a status ring, a per-person color, an overflow popover and follow or jump to actions.",
+    "registryDependencies": [
+      "avatar",
+      "button",
+      "popover"
+    ],
+    "dependencies": [
+      "cn"
+    ],
+    "files": [
+      {
+        "path": "reui/presence.tsx",
+        "type": "registry:ui",
+        "target": "components/reui/presence.tsx"
+      }
+    ]
+  },
+  {
     "name": "rating",
     "type": "registry:ui",
     "title": "Rating",

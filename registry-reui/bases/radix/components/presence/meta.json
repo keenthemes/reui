@@ -1,0 +1,23 @@
+[
+  {
+    "name": "c-presence-1",
+    "title": "Basic presence",
+    "label": "Basic",
+    "description": "Basic presence",
+    "order": 1
+  },
+  {
+    "name": "c-presence-2",
+    "title": "Presence with overflow and actions",
+    "label": "Overflow and Actions",
+    "description": "Presence with overflow and actions",
+    "order": 2
+  },
+  {
+    "name": "c-presence-3",
+    "title": "Presence with sizes",
+    "label": "Sizes",
+    "description": "Presence with sizes",
+    "order": 3
+  }
+]

@@ -21149,6 +21149,69 @@
       }
     },
     {
+      "name": "c-presence-1",
+      "type": "registry:block",
+      "title": "Basic presence",
+      "description": "Basic presence",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/presence"
+      ],
+      "files": [
+        {
+          "path": "c-presence-1.tsx",
+          "type": "registry:block",
+          "target": "components/examples/c-presence-1.tsx"
+        }
+      ],
+      "meta": {
+        "order": 1,
+        "label": "Basic"
+      }
+    },
+    {
+      "name": "c-presence-2",
+      "type": "registry:block",
+      "title": "Presence with overflow and actions",
+      "description": "Presence with overflow and actions",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/presence"
+      ],
+      "files": [
+        {
+          "path": "c-presence-2.tsx",
+          "type": "registry:block",
+          "target": "components/examples/c-presence-2.tsx"
+        }
+      ],
+      "meta": {
+        "order": 2,
+        "label": "Overflow and Actions"
+      }
+    },
+    {
+      "name": "c-presence-3",
+      "type": "registry:block",
+      "title": "Presence with sizes",
+      "description": "Presence with sizes",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/presence"
+      ],
+      "files": [
+        {
+          "path": "c-presence-3.tsx",
+          "type": "registry:block",
+          "target": "components/examples/c-presence-3.tsx"
+        }
+      ],
+      "meta": {
+        "order": 3,
+        "label": "Sizes"
+      }
+    },
+    {
       "name": "c-progress-1",
       "type": "registry:block",
       "title": "Basic progress.",
@@ -31609,6 +31672,27 @@
           "path": "phone-input.tsx",
           "type": "registry:ui",
           "target": "components/reui/phone-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "presence",
+      "type": "registry:ui",
+      "title": "Presence avatars for live collaborators, with a status ring, a per-person color, an overflow popover and follow or jump to actions.",
+      "description": "Presence avatars for live collaborators, with a status ring, a per-person color, an overflow popover and follow or jump to actions.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "presence.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/presence.tsx"
         }
       ]
     },

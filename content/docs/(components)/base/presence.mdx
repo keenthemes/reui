@@ -1,0 +1,78 @@
+---
+title: Presence
+description: Presence avatars for live collaborators, with a status ring, a per-person color, an overflow popover and follow or jump to actions.
+component: true
+base: base
+---
+
+<ComponentPreview styleName="base-nova" name="c-presence-1" />
+
+## Installation
+
+```bash
+npx shadcn@latest add @reui/presence
+```
+
+## Usage
+
+```tsx
+import { Presence } from "@/components/reui/presence"
+```
+
+```tsx
+<Presence
+  members={[
+    { id: "sarah", name: "Sarah Chen", status: "editing", color: "#8b5cf6" },
+    { id: "alex", name: "Alex Johnson", status: "active", color: "#0ea5e9" },
+  ]}
+/>
+```
+
+Presence is pure UI. Pass the members from any realtime source, and each
+person's `color` is drawn as a ring around their avatar so it can match their
+cursor or selection color. The status dot shows `active`, `idle` or
+`editing`.
+
+## Examples
+
+### Overflow and Actions
+
+When more people are present than `max`, the rest collapse into an overflow
+count. Opening it lists everyone with their status, plus Follow and Jump to
+actions when the handlers are given. Clicking a visible avatar calls
+`onJumpTo`, or `onFollow` when no `onJumpTo` is given.
+
+<ComponentPreview styleName="base-nova" name="c-presence-2" />
+
+### Sizes
+
+<ComponentPreview styleName="base-nova" name="c-presence-3" />
+
+## API Reference
+
+### Presence
+
+| Prop            | Type                               | Default               | Description                                                                      |
+| :-------------- | :--------------------------------- | :-------------------- | :------------------------------------------------------------------------------- |
+| `members`       | `PresenceMember[]`                 | -                     | **Required**. People present right now.                                          |
+| `max`           | `number`                           | `4`                   | Avatars shown before the rest collapse into the overflow count.                  |
+| `size`          | `"sm" \| "default" \| "lg"`        | `"default"`           | The size of the avatars and the overflow count.                                  |
+| `onFollow`      | `(member: PresenceMember) => void` | -                     | Called when a person's Follow action is picked in the overflow list.             |
+| `onJumpTo`      | `(member: PresenceMember) => void` | -                     | Called when a person's Jump to action is picked, or a visible avatar is clicked. |
+| `followLabel`   | `string`                           | `"Follow"`            | Label of the follow action.                                                      |
+| `jumpToLabel`   | `string`                           | `"Jump to"`           | Label of the jump to action.                                                     |
+| `overflowLabel` | `string`                           | `"Show all N people"` | Accessible label of the overflow trigger.                                        |
+| `listLabel`     | `string`                           | `"People here"`       | Heading of the overflow list.                                                    |
+| `className`     | `string`                           | -                     | Additional CSS classes for the root container.                                   |
+
+### PresenceMember
+
+| Field       | Type                              | Default     | Description                                                          |
+| :---------- | :-------------------------------- | :---------- | :------------------------------------------------------------------- |
+| `id`        | `string`                          | -           | **Required**. Stable id from the caller's realtime source.           |
+| `name`      | `string`                          | -           | **Required**. Display name, also used to derive initials.            |
+| `avatarUrl` | `string`                          | -           | Photo URL. Initials are shown while it loads or if it fails.         |
+| `initials`  | `string`                          | From `name` | Initials shown in the fallback.                                      |
+| `status`    | `"active" \| "idle" \| "editing"` | `"active"`  | Status shown by the dot and read out with the name.                  |
+| `color`     | `string`                          | -           | Per-person CSS color, drawn as a ring around the avatar.             |
+| `detail`    | `string`                          | Status      | Short context in the overflow list, for example "Editing the intro". |
