@@ -275,7 +275,7 @@ function DataGridTableDndRow<TData extends object>({
 
   const decoration = renderRowDecoration?.({ row, isDragging, isOver })
   const cells = row.getVisibleCells()
-  const lastCell = cells[cells.length - 1]
+  const lastCell = cells.filter((cell) => !cell.column.getIsPinned()).at(-1) ?? cells[cells.length - 1]
 
   const renderCell = (cell: Cell<DataGridFeatures, TData, unknown>) => (
     <DataGridTableBodyRowCell cell={cell} key={cell.id}>
